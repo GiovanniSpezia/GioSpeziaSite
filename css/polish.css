@@ -714,3 +714,386 @@ body:not(.dark) .footer.site-footer {
     #projects .portfolio-group-heading h3 { flex: 1 1 auto; }
     #projects .portfolio-group-total { width: 100%; margin-left: 0; }
 }
+
+/* A clean glass navbar: underline states instead of filled navigation tiles. */
+.navbar,
+body.dark .navbar,
+body:not(.dark) .navbar {
+    position: fixed;
+    isolation: isolate;
+    overflow: visible;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.11) !important;
+    background:
+        radial-gradient(300px circle at var(--nav-glow-x, 50%) var(--nav-glow-y, 0%), rgba(245,207,61,.075), transparent 76%),
+        rgba(16,17,20,.66) !important;
+    box-shadow: 0 12px 38px rgba(0,0,0,.17), inset 0 1px 0 rgba(255,255,255,.055);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+    backdrop-filter: blur(24px) saturate(155%);
+    transition: background .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+body:not(.dark) .navbar {
+    border-bottom-color: rgba(28,30,34,.11) !important;
+    background:
+        radial-gradient(300px circle at var(--nav-glow-x, 50%) var(--nav-glow-y, 0%), rgba(194,157,31,.1), transparent 76%),
+        rgba(247,246,241,.76) !important;
+    box-shadow: 0 12px 38px rgba(40,36,25,.075), inset 0 1px 0 rgba(255,255,255,.72);
+}
+.navbar::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background: radial-gradient(260px circle at var(--nav-glow-x, 50%) var(--nav-glow-y, 0%), rgba(255,233,150,.12), transparent 74%);
+    opacity: 0;
+    transition: opacity .25s ease;
+    pointer-events: none;
+}
+.navbar.nav-pointer-active::before { opacity: 1; }
+.navbar.is-scrolled,
+body.dark .navbar.is-scrolled {
+    background:
+        radial-gradient(300px circle at var(--nav-glow-x, 50%) var(--nav-glow-y, 0%), rgba(245,207,61,.075), transparent 76%),
+        rgba(13,14,17,.82) !important;
+    box-shadow: 0 14px 42px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06);
+}
+body:not(.dark) .navbar.is-scrolled {
+    background:
+        radial-gradient(300px circle at var(--nav-glow-x, 50%) var(--nav-glow-y, 0%), rgba(194,157,31,.1), transparent 76%),
+        rgba(247,246,241,.88) !important;
+    box-shadow: 0 14px 42px rgba(40,36,25,.095), inset 0 1px 0 rgba(255,255,255,.76);
+}
+.navbar .container { position: relative; z-index: 1; }
+.navbar .nav-link,
+.navbar .dark .nav-link,
+body:not(.dark) .navbar .nav-link {
+    position: relative;
+    isolation: auto;
+    overflow: visible;
+    min-height: 40px;
+    padding: 10px 12px;
+    color: var(--muted);
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none;
+    transition: color .22s ease, transform .22s ease;
+}
+.navbar .nav-links .nav-link::after {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    bottom: 3px;
+    left: 12px;
+    display: block !important;
+    height: 2px;
+    content: "";
+    border: 0;
+    border-radius: 99px;
+    background: var(--studio-yellow, #f5cf3d);
+    box-shadow: none;
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .24s cubic-bezier(.22,.7,.2,1);
+    pointer-events: none;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active,
+.navbar .dark .nav-link:hover,
+.navbar .dark .nav-link.active,
+body:not(.dark) .navbar .nav-link:hover,
+body:not(.dark) .navbar .nav-link.active {
+    color: var(--paper);
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.navbar .nav-link:hover { transform: translateY(-1px); }
+.navbar .nav-link.active { color: var(--studio-yellow, #f5cf3d); }
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after,
+.navbar .nav-link:focus-visible::after { transform: scaleX(1); }
+.navbar .nav-link:focus-visible { outline: none; color: var(--studio-yellow, #f5cf3d); }
+
+/* The language control uses the same quiet underline for hover and selection. */
+.navbar .language-switch {
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.navbar .language-switch button {
+    position: relative;
+    min-width: 36px;
+    height: 34px;
+    padding: 0 5px 3px;
+    color: var(--muted);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: color .2s ease;
+}
+.navbar .language-switch button::after {
+    position: absolute;
+    right: 5px;
+    bottom: 0;
+    left: 5px;
+    height: 2px;
+    content: "";
+    border-radius: 99px;
+    background: var(--studio-yellow, #f5cf3d);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .22s ease;
+}
+.navbar .language-switch button:hover,
+.navbar .language-switch button.is-active {
+    color: var(--studio-yellow, #f5cf3d);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.navbar .language-switch button:hover::after,
+.navbar .language-switch button.is-active::after,
+.navbar .language-switch button:focus-visible::after { transform: scaleX(1); }
+.navbar .language-switch button:focus-visible { outline: none; }
+
+/* The theme switch stays round and glassy, with a small underline on hover. */
+.navbar .theme-toggle,
+.navbar #themeToggle {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border: 1px solid transparent !important;
+    border-radius: 50%;
+    color: var(--paper);
+    background: transparent;
+    box-shadow: none;
+    transition: color .2s ease, background-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.navbar .theme-toggle::after,
+.navbar #themeToggle::after {
+    position: absolute;
+    right: 13px;
+    bottom: 3px;
+    left: 13px;
+    height: 2px;
+    content: "";
+    border-radius: 99px;
+    background: var(--studio-yellow, #f5cf3d);
+    opacity: 0;
+    transform: scaleX(.35);
+    transition: opacity .2s ease, transform .22s ease;
+}
+.navbar .theme-toggle:hover,
+.navbar #themeToggle:hover,
+.navbar .theme-toggle:focus-visible,
+.navbar #themeToggle:focus-visible {
+    color: var(--studio-yellow, #f5cf3d);
+    border-color: transparent !important;
+    background: rgba(245,207,61,.075);
+    box-shadow: 0 0 28px rgba(245,207,61,.08);
+    transform: none;
+    outline: none;
+}
+.navbar .theme-toggle:hover::after,
+.navbar #themeToggle:hover::after,
+.navbar .theme-toggle:focus-visible::after,
+.navbar #themeToggle:focus-visible::after { opacity: 1; transform: scaleX(1); }
+.navbar .hamburger {
+    border-color: rgba(255,255,255,.14);
+    border-radius: 12px;
+    background: rgba(255,255,255,.035);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    backdrop-filter: blur(14px);
+}
+body:not(.dark) .navbar .hamburger {
+    border-color: rgba(28,30,34,.14);
+    background: rgba(255,255,255,.42);
+}
+@media (max-width: 992px) {
+    .navbar .nav-links,
+    body.dark .navbar .nav-links {
+        padding: 15px 16px;
+        border: 1px solid rgba(255,255,255,.13);
+        border-radius: 16px;
+        background: rgba(20,21,24,.78);
+        box-shadow: 0 20px 60px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.07);
+        -webkit-backdrop-filter: blur(24px) saturate(150%);
+        backdrop-filter: blur(24px) saturate(150%);
+    }
+    body:not(.dark) .navbar .nav-links {
+        border-color: rgba(28,30,34,.13);
+        background: rgba(249,248,244,.84);
+        box-shadow: 0 20px 60px rgba(40,36,25,.12), inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .navbar .nav-links .nav-link {
+        justify-content: flex-start;
+        border-radius: 0;
+        background: transparent !important;
+    }
+    .navbar .nav-links .nav-link.active { color: var(--studio-yellow, #f5cf3d); }
+    .navbar .nav-links .nav-link::after { right: auto; width: 38px; }
+    .navbar .mobile-theme-toggle .language-switch { margin: 12px auto 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .navbar,
+    .navbar::before,
+    .navbar .nav-link,
+    .navbar .nav-link::after,
+    .navbar .language-switch button,
+    .navbar .language-switch button::after,
+    .navbar .theme-toggle,
+    .navbar .theme-toggle::after,
+    .navbar #themeToggle,
+    .navbar #themeToggle::after { transition: none; }
+}
+
+/* Carry the navbar's soft glass finish into the site's action and utility controls. */
+#content :is(
+    button:not(.theme-toggle):not(.hamburger):not([data-site-language]),
+    a[class*="btn"],
+    .project-buttons a,
+    .hero-pill,
+    .skills-feature-link,
+    .privacy-toc a,
+    .privacy-bottom-actions button,
+    .contact-copy-email,
+    .email-preview-toggle,
+    .mini-discount-copy,
+    .clients-controls button
+),
+#cookieBox button,
+#reopenButton,
+#back-to-top,
+.not-found-page .error-actions button,
+.not-found-page .error-theme,
+.not-found-page .error-language button {
+    border-color: rgba(255,255,255,.16) !important;
+    background-color: rgba(24,26,30,.58) !important;
+    background-image: linear-gradient(135deg, rgba(255,255,255,.095), rgba(255,255,255,.025)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 22px rgba(0,0,0,.16) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+    backdrop-filter: blur(14px) saturate(145%);
+    transition: color .22s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+body:not(.dark) #content :is(
+    button:not(.theme-toggle):not(.hamburger):not([data-site-language]),
+    a[class*="btn"],
+    .project-buttons a,
+    .hero-pill,
+    .skills-feature-link,
+    .privacy-toc a,
+    .privacy-bottom-actions button,
+    .contact-copy-email,
+    .email-preview-toggle,
+    .mini-discount-copy,
+    .clients-controls button
+),
+body:not(.dark) #cookieBox button,
+body:not(.dark) #reopenButton,
+body:not(.dark) #back-to-top,
+body:not(.dark).not-found-page .error-actions button,
+body:not(.dark).not-found-page .error-theme,
+body:not(.dark).not-found-page .error-language button {
+    border-color: rgba(53,48,36,.16) !important;
+    background-color: rgba(250,249,245,.68) !important;
+    background-image: linear-gradient(135deg, rgba(255,255,255,.82), rgba(255,255,255,.28)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.86), 0 8px 22px rgba(45,39,25,.1) !important;
+}
+#content :is(button:not(.theme-toggle):not(.hamburger):not([data-site-language]), a[class*="btn"], .project-buttons a, .hero-pill, .skills-feature-link, .privacy-toc a, .privacy-bottom-actions button, .contact-copy-email, .email-preview-toggle, .mini-discount-copy, .clients-controls button):hover,
+#cookieBox button:hover,
+#reopenButton:hover,
+#back-to-top:hover,
+.not-found-page .error-actions button:hover,
+.not-found-page .error-theme:hover,
+.not-found-page .error-language button:hover {
+    border-color: rgba(245,207,61,.52) !important;
+    background-color: rgba(245,207,61,.12) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 0 1px rgba(245,207,61,.1), 0 10px 28px rgba(0,0,0,.18), 0 0 26px rgba(245,207,61,.1) !important;
+    transform: translateY(-2px);
+}
+body:not(.dark) #content :is(button:not(.theme-toggle):not(.hamburger):not([data-site-language]), a[class*="btn"], .project-buttons a, .hero-pill, .skills-feature-link, .privacy-toc a, .privacy-bottom-actions button, .contact-copy-email, .email-preview-toggle, .mini-discount-copy, .clients-controls button):hover,
+body:not(.dark) #cookieBox button:hover,
+body:not(.dark) #reopenButton:hover,
+body:not(.dark) #back-to-top:hover,
+body:not(.dark).not-found-page .error-actions button:hover,
+body:not(.dark).not-found-page .error-theme:hover,
+body:not(.dark).not-found-page .error-language button:hover {
+    border-color: rgba(151,119,23,.46) !important;
+    background-color: rgba(245,207,61,.13) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.86), 0 0 0 1px rgba(151,119,23,.08), 0 10px 26px rgba(53,48,36,.12), 0 0 23px rgba(194,157,31,.1) !important;
+}
+#content :is(.btn-primary, .btn-fancy, .founder-btn, .contact-btn, .event-btn:not(.event-btn-outline), .mini-discount-btn, .submit-btn),
+#cookieBox :is(.cookie-button-primary) {
+    border-color: rgba(245,207,61,.48) !important;
+    background-color: rgba(245,207,61,.16) !important;
+    background-image: linear-gradient(135deg, rgba(255,226,116,.22), rgba(245,207,61,.07)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,245,196,.24), 0 8px 24px rgba(0,0,0,.17), 0 0 20px rgba(245,207,61,.07) !important;
+}
+#content :is(.btn-primary, .btn-fancy, .founder-btn, .contact-btn, .event-btn:not(.event-btn-outline), .mini-discount-btn, .submit-btn):hover,
+#cookieBox .cookie-button-primary:hover {
+    border-color: rgba(255,224,112,.72) !important;
+    background-color: rgba(245,207,61,.24) !important;
+    background-image: linear-gradient(135deg, rgba(255,232,145,.32), rgba(245,207,61,.11)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,248,213,.34), 0 0 0 1px rgba(245,207,61,.12), 0 12px 30px rgba(0,0,0,.19), 0 0 30px rgba(245,207,61,.14) !important;
+}
+body:not(.dark) #content :is(.btn-primary, .btn-fancy, .founder-btn, .contact-btn, .event-btn:not(.event-btn-outline), .mini-discount-btn, .submit-btn),
+body:not(.dark) #cookieBox .cookie-button-primary {
+    color: #47370d !important;
+    border-color: rgba(151,119,23,.34) !important;
+    background-color: rgba(245,207,61,.31) !important;
+    background-image: linear-gradient(135deg, rgba(255,237,164,.8), rgba(245,207,61,.3)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 8px 22px rgba(53,48,36,.11), 0 0 18px rgba(194,157,31,.08) !important;
+}
+body:not(.dark) #content :is(.btn-primary, .btn-fancy, .founder-btn, .contact-btn, .event-btn:not(.event-btn-outline), .mini-discount-btn, .submit-btn):hover,
+body:not(.dark) #cookieBox .cookie-button-primary:hover {
+    border-color: rgba(151,119,23,.52) !important;
+    background-color: rgba(245,207,61,.43) !important;
+    background-image: linear-gradient(135deg, rgba(255,239,174,.92), rgba(245,207,61,.43)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 0 0 1px rgba(151,119,23,.08), 0 10px 26px rgba(53,48,36,.13), 0 0 24px rgba(194,157,31,.12) !important;
+}
+#content :is(button[aria-pressed="true"]:not(.theme-toggle):not(.hamburger):not([data-site-language]), button.is-active:not(.theme-toggle):not(.hamburger):not([data-site-language]), a[aria-current="page"]),
+.not-found-page .error-language button[aria-pressed="true"] {
+    border-color: rgba(245,207,61,.4) !important;
+    background-color: rgba(245,207,61,.09) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 18px rgba(245,207,61,.055) !important;
+}
+#content :is(button:not(.theme-toggle):not(.hamburger):not([data-site-language]), a[class*="btn"], .project-buttons a, .hero-pill, .skills-feature-link, .privacy-toc a, .privacy-bottom-actions button, .contact-copy-email, .email-preview-toggle, .mini-discount-copy, .clients-controls button):active,
+#cookieBox button:active,
+#reopenButton:active,
+#back-to-top:active { transform: translateY(0) scale(.98); }
+#content :is(button:not(.theme-toggle):not(.hamburger):not([data-site-language]), a[class*="btn"], .project-buttons a, .hero-pill, .skills-feature-link, .privacy-toc a, .privacy-bottom-actions button, .contact-copy-email, .email-preview-toggle, .mini-discount-copy, .clients-controls button):focus-visible,
+#cookieBox button:focus-visible,
+#reopenButton:focus-visible,
+#back-to-top:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+}
+#back-to-top {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    color: var(--paper) !important;
+    background-color: rgba(245,207,61,.1) !important;
+}
+#back-to-top:hover { color: var(--studio-yellow, #f5cf3d) !important; }
+#back-to-top i { transition: transform .22s ease; }
+#back-to-top:hover i { transform: translateY(-2px); }
+#content :is(button:disabled, button[aria-disabled="true"]):hover,
+#cookieBox button:disabled:hover {
+    transform: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 5px 14px rgba(0,0,0,.1) !important;
+    cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+    #content :is(button, a[class*="btn"], .project-buttons a, .hero-pill, .skills-feature-link, .privacy-toc a, .privacy-bottom-actions button, .contact-copy-email, .email-preview-toggle, .mini-discount-copy, .clients-controls button),
+    #cookieBox button,
+    #reopenButton,
+    #back-to-top,
+    #back-to-top i { transition: none; }
+}

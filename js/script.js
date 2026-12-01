@@ -2,6 +2,83 @@ const hamburger = document.querySelector('.hamburger');
 const navLinks = document.querySelector('.nav-links');
 const body = document.body;
 
+// Let the glass navbar react subtly to pointer position and page scroll.
+(function initGlassNavbar() {
+  const navbar = document.querySelector('.navbar');
+  if (!navbar) return;
+
+  const pointerMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
+  if (pointerMotion) {
+    let pointerFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    navbar.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (pointerFrame) return;
+      pointerFrame = window.requestAnimationFrame(() => {
+        const bounds = navbar.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, ((pointerX - bounds.left) / bounds.width) * 100));
+        const y = Math.max(0, Math.min(100, ((pointerY - bounds.top) / bounds.height) * 100));
+        navbar.style.setProperty('--nav-glow-x', `${x.toFixed(1)}%`);
+        navbar.style.setProperty('--nav-glow-y', `${y.toFixed(1)}%`);
+        navbar.classList.add('nav-pointer-active');
+        pointerFrame = 0;
+      });
+    }, { passive: true });
+    navbar.addEventListener('pointerleave', () => {
+      if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      navbar.classList.remove('nav-pointer-active');
+    }, { passive: true });
+  }
+
+  let scrollFrame = 0;
+  const updateScrolledState = () => {
+    navbar.classList.toggle('is-scrolled', window.scrollY > 8);
+    scrollFrame = 0;
+  };
+  window.addEventListener('scroll', () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(updateScrolledState);
+  }, { passive: true });
+  updateScrolledState();
+})();
+
+// Let glass panels catch a restrained highlight as the pointer moves across them.
+(function initGlassSurfaceInteraction() {
+  const surfaces = document.querySelectorAll('#content .service-card, #content .project-card, #content .staff-card, #content .client-card, #content .event-card, #content .yt-card, #content .security-focus-card, #content .workflow-step, #content .mini-discount-card, #content .founder-card, #content .privacy-block, #content .events-kpi-card, #content .staff-stat, #content .social-card, #content .social-journal-card, #content .social-explorer, #content .contact-form, #content .contact-intro-panel, #content .staff-hero, #content .events-hero-panel, #content .social-hero, #content .privacy-hero, #content .cinema-hero-copy, #content .cinema-storyboard-choice, #content .cinema-storyboard-preview, #content .cinema-ledger, #content .cinema-work-panel, #content .contact-highlight-panel, #content .skills-feature, #content .skills-language-panel, #content .world-panel, #content .privacy-bottom-actions, #content .events-bottom-note');
+  const pointerMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
+  if (!pointerMotion || !surfaces.length) return;
+
+  surfaces.forEach((surface) => {
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    surface.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const bounds = surface.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, ((pointerX - bounds.left) / bounds.width) * 100));
+        const y = Math.max(0, Math.min(100, ((pointerY - bounds.top) / bounds.height) * 100));
+        surface.style.setProperty('--glass-x', `${x.toFixed(1)}%`);
+        surface.style.setProperty('--glass-y', `${y.toFixed(1)}%`);
+        frame = 0;
+      });
+    }, { passive: true });
+    surface.addEventListener('pointerleave', () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      surface.style.removeProperty('--glass-x');
+      surface.style.removeProperty('--glass-y');
+    }, { passive: true });
+  });
+})();
+
 document.querySelectorAll('[data-site-year]').forEach((year) => {
   year.textContent = String(new Date().getFullYear());
 });

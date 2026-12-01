@@ -6,12 +6,14 @@
     <script>document.documentElement.classList.add('js-loading'); setTimeout(() => document.documentElement.classList.remove('js-loading'), 3500);</script>
     <title>GioSpezia — Progetti, video e movimento</title>
     <meta name="description" content="Il mondo di GioSpezia: progetti, tecnologia, video, community e calisthenics.">
-    <link rel="stylesheet" href="css/style.css?v=brand-icon-fix-2">
+    <link rel="stylesheet" href="css/style.css?v=about-unified-5">
     <link rel="stylesheet" href="css/street.css?v=brand-icon-fix-2">
-    <link rel="stylesheet" href="css/polish.css?v=cinema-nav-1">
+    <link rel="stylesheet" href="css/polish.css?v=navbar-glass-2">
     <link rel="stylesheet" href="css/founder-showcase.css?v=2">
     <link rel="stylesheet" href="css/yellow-glow.css?v=loader-2">
     <link rel="stylesheet" href="css/identity-scroll.css?v=1">
+    <link rel="stylesheet" href="css/about-showcase.css?v=3">
+  <link rel="stylesheet" href="css/glass-restyle.css?v=5">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,16 +137,16 @@
             </div>
         </header>
 
-        <!-- Intro a scorrimento -->
-        <section class="identity-scroll" id="identity-intro" aria-label="Introduzione: Giovanni Spezia">
+        <!-- Presentazione narrativa che accompagna la discesa verso il profilo. -->
+        <section class="identity-scroll" id="identity-intro" aria-label="Presentazione di Giovanni Spezia">
             <div class="identity-stage">
                 <div class="identity-street-mark" aria-hidden="true">GS / 01</div>
                 <div class="identity-meta" aria-hidden="true">
                     <span>GIOSPEZIA / 01</span>
-                    <span>GIOVANNI SPEZIA — PORTFOLIO</span>
+                    <span>GIOVANNI SPEZIA &mdash; PORTFOLIO</span>
                 </div>
                 <div class="identity-core">
-                    <p class="identity-kicker"><i></i> PROGETTI · VIDEO · MOVIMENTO</p>
+                    <p class="identity-kicker"><i></i> PROGETTI &middot; VIDEO &middot; MOVIMENTO</p>
                     <h1 class="identity-name" aria-label="Giovanni Spezia">
                         <span class="identity-name-line identity-first">GIOVANNI</span>
                         <span class="identity-name-line identity-last">SPEZIA</span>
@@ -178,45 +180,16 @@
             </div>
         </section>
 
-        <!-- Sezione Benvenuto -->
-        <section id="home" class="home-section">
-            <div class="hero">
-                <div class="hero-badge">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span>GIOSPEZIA / IN MOVIMENTO</span>
-                </div>
-                <h1>Idee concrete.<br><span>Energia in movimento.</span></h1>
-                <p>Sono Giovanni. Unisco tecnologia, contenuti e movimento in progetti che raccontano quello che faccio e quello in cui credo.</p>
-                <div class="hero-actions">
-                    <a href="#about" class="btn-primary">Scopri di più</a>
-                    <a href="#projects" class="btn-secondary hero-secondary">I miei progetti</a>
-                </div>
-                <div class="hero-poster" aria-hidden="true">
-                    <span class="hero-poster-index">GS / VOL. 01</span>
-                    <img src="img/optimized/avatar.webp" alt="" width="919" height="1376" decoding="async">
-                    <span class="hero-poster-name">GIOVANNI<br>SPEZIA</span>
-                    <span class="hero-poster-foot">CREATE / MOVE / REPEAT</span>
-                </div>
-                <div class="hero-pill-row" aria-label="Aree principali">
-                    <a class="hero-pill" href="#percorso"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Cybersecurity <span aria-hidden="true">↗</span></a>
-                    <a class="hero-pill" href="#competenze"><i class="fa-solid fa-code" aria-hidden="true"></i> Linguaggi <span aria-hidden="true">↗</span></a>
-                    <a class="hero-pill" href="#services"><i class="fa-solid fa-code" aria-hidden="true"></i> Web <span aria-hidden="true">↗</span></a>
-                    <a class="hero-pill" href="social/"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Social <span aria-hidden="true">↗</span></a>
-                    <a class="hero-pill" href="social/"><i class="fa-solid fa-video" aria-hidden="true"></i> Video <span aria-hidden="true">↗</span></a>
-                </div>
-            </div>
-        </section>
-
         <!-- Sezione About Me -->
-        <section id="about" class="about-section">
+        <section id="about" class="about-section" aria-labelledby="about-title">
             <div class="container">
-                <h2 class="fade-in">Chi sono?</h2>
-                <div class="about-content">
-                    <div class="about-image fade-in">
+                <h2 id="about-title">Chi sono?</h2>
+                <div class="about-content" data-about-scene>
+                    <div class="about-image" data-about-portrait>
                         <div class="about-photo-card">
                             <div class="about-photo-top"><span>PROFILE / 01</span><span class="about-online"><i></i> IN FORMAZIONE</span></div>
                             <div class="about-photo-visual">
-                                <img src="img/optimized/avatar2.jpg" alt="Giovanni Spezia" width="960" height="1280" loading="lazy" decoding="async">
+                                <img src="img/optimized/avatar2.jpg" alt="Giovanni Spezia, in un ritratto" width="960" height="1280" loading="lazy" decoding="async">
                             </div>
                             <div class="about-photo-caption">
                                 <span class="about-photo-mark">GS</span>
@@ -224,17 +197,19 @@
                             </div>
                         </div>
                     </div>
-                    <div class="about-text fade-in">
-                        <div class="about-kicker"><span>01 / PROFILO</span><i></i> Piacere di conoscerti</div>
-                        <h3>Curioso per natura.<br><span>Attento alla sicurezza.</span></h3>
-                        <p>Ciao! Sono <span class="animated-text">Giovanni Spezia</span>, ho <span id="eta"></span> anni e le mie passioni principali sono la cybersecurity e il calisthenics.</p>
-                        <p>Mi sto specializzando in <span class="highlight">cybersecurity ed ethical hacking</span>: mi piace mettermi alla prova, capire come funzionano i sistemi e imparare a proteggerli.</p>
-                        <div class="about-tags"><span>Cybersecurity</span><span>Calisthenics</span><span>Crescita personale</span></div>
-                        <div class="about-directions" aria-label="Esplora il mio percorso">
-                            <a href="#percorso"><span>01</span><strong>Sicurezza delle reti</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                            <a href="#founder"><span>02</span><strong>MythicMaster</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                            <a href="social/"><span>03</span><strong>Video e community</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                        </div>
+                    <div class="about-story" aria-label="Il mio profilo">
+                        <article class="about-text about-chapter" id="about-chapter-01">
+                            <div class="about-kicker"><span>01 / PROFILO</span><i></i> Piacere di conoscerti</div>
+                            <h3>Curioso per natura.<br><span>Attento alla sicurezza.</span></h3>
+                            <p>Ciao! Sono <span class="animated-text">Giovanni Spezia</span>, ho <span id="eta"></span> anni e le mie passioni principali sono la cybersecurity e il calisthenics.</p>
+                            <p>Mi sto specializzando in <span class="highlight">cybersecurity ed ethical hacking</span>: mi piace mettermi alla prova, capire come funzionano i sistemi e imparare a proteggerli.</p>
+                            <div class="about-tags"><span>Cybersecurity</span><span>Calisthenics</span><span>Crescita personale</span></div>
+                            <div class="about-directions" aria-label="Esplora il mio percorso">
+                                <a href="#percorso"><span>01</span><strong>Sicurezza delle reti</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                <a href="#founder"><span>02</span><strong>MythicMaster</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                <a href="social/"><span>03</span><strong>Video e community</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </div>
@@ -824,9 +799,10 @@
     <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
 
     <!-- JavaScript -->
-    <script src="js/language.js?v=cinema-2"></script>
-    <script src="js/script.js?v=portfolio-1"></script>
+    <script src="js/language.js?v=about-scroll-5"></script>
+    <script src="js/script.js?v=glass-interaction-2"></script>
     <script src="js/home-polish.js?v=studio-1"></script>
+    <script src="js/about-showcase.js?v=2"></script>
 
     <script>
         // Script Anno di Nascita

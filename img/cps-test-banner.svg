@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1776" height="1000" viewBox="0 0 1776 1000" role="img" aria-labelledby="title description">
+  <title id="title">ClickPace CPS test</title>
+  <desc id="description">Logo ClickPace bianco e arancione su sfondo nero, con la scritta CPS test.</desc>
+  <rect width="1776" height="1000" fill="#000"/>
+  <g transform="translate(0 10)">
+    <g fill="none" stroke="#f58218" stroke-width="4" opacity=".17">
+      <circle cx="438" cy="359" r="87"/>
+      <circle cx="438" cy="359" r="64"/>
+      <circle cx="438" cy="359" r="45" opacity=".85"/>
+    </g>
+    <path d="M433 356c-3-3-8-1-7 4l22 110c1 6 9 7 12 2l18-31 31 37c5 6 14 5 18-1 4-5 3-13-2-17l-32-28 37-14c6-2 7-10 2-13z" fill="#ff861b"/>
+    <text x="583" y="465" fill="#f8f8f8" font-family="Arial, Helvetica, sans-serif" font-size="164" font-weight="700" letter-spacing="-5">ClickPace</text>
+    <text x="888" y="560" fill="#aaa" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="400" text-anchor="middle">CPS test</text>
+  </g>
+</svg>

@@ -9,9 +9,9 @@
     <link rel="stylesheet" href="../css/style.css?v=brand-icon-fix-2">
     <link rel="stylesheet" href="../css/street.css?v=brand-icon-fix-2">
     <link rel="stylesheet" href="../css/polish.css?v=navbar-glass-2">
-    <link rel="stylesheet" href="../css/social-polish.css?v=5">
     <link rel="stylesheet" href="../css/yellow-glow.css?v=loader-2">
     <link rel="stylesheet" href="../css/glass-restyle.css?v=5">
+    <link rel="stylesheet" href="../css/social-polish.css?v=6">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,7 +86,6 @@
                     <ul class="nav-links" id="primary-navigation">
                         <li><a href="../" class="nav-link">Home</a></li>
                         <li><a href="../social/" class="nav-link active">Social</a></li>
-                        <li><a href="../cinema-teatro/" class="nav-link">Scena</a></li>
                         <li><a href="../staffexp/" class="nav-link">Staff Experience</a></li>
                         <li><a href="../eventi/" class="nav-link">Eventi</a></li>
                         <li><a href="../contact/" class="nav-link">Contatti</a></li>
@@ -255,43 +254,48 @@
                     <div><h2 class="section-title" id="social-youtube-title">Video da guardare con calma.</h2><p>Approfondimenti, prove e un po’ di me. Scegli da dove iniziare.</p></div>
                 </div>
 
-                <div class="youtube-cards">
-                    <article class="yt-card">
-                        <div class="social-video-meta"><span>01 / NOVITÀ</span><span><i class="fa-brands fa-youtube" aria-hidden="true"></i> YOUTUBE</span></div>
-                        <div class="cookie-embed" data-cookie-category="marketing">
-                            <iframe title="Nuovo video di GioSpezia su YouTube" loading="lazy" data-cookie-src="https://www.youtube-nocookie.com/embed/JY4eR-wODgU?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <div class="cookie-embed-placeholder">
-                                <img src="../img/optimized/youtube-new-video.svg" alt="" width="1280" height="720" loading="lazy" decoding="async">
-                                <button class="cookie-embed-enable" type="button" aria-label="Attiva il video e apri le preferenze cookie"><i class="fa-solid fa-play" aria-hidden="true"></i> Attiva il video</button>
-                            </div>
+                <div class="youtube-carousel" data-youtube-carousel>
+                    <div class="youtube-carousel-toolbar">
+                        <span class="youtube-carousel-hint"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Scorri per esplorare i video</span>
+                        <div class="youtube-carousel-controls" aria-label="Controlli carosello video">
+                            <button type="button" data-youtube-prev aria-label="Video precedenti"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                            <button type="button" data-youtube-next aria-label="Video successivi"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                         </div>
-                        <div class="social-video-copy"><h3>Nuovo video su YouTube</h3><p>Guarda il mio ultimo video sul canale.</p><a href="https://www.youtube.com/watch?v=JY4eR-wODgU" target="_blank" rel="noopener noreferrer">Apri su YouTube <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
-                    </article>
-                    <article class="yt-card">
-                        <div class="social-video-meta"><span>02 / TECH</span><span><i class="fa-brands fa-youtube" aria-hidden="true"></i> YOUTUBE</span></div>
-                        <div class="cookie-embed" data-cookie-category="marketing">
-                            <iframe title="Video YouTube: software per la produttività" loading="lazy" data-cookie-src="https://www.youtube-nocookie.com/embed/ov125Ex1j-k?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <div class="cookie-embed-placeholder">
-                                <img src="../img/optimized/youtube-software-thumb.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
-                                <button class="cookie-embed-enable" type="button" aria-label="Attiva il video e apri le preferenze cookie"><i class="fa-solid fa-play" aria-hidden="true"></i> Attiva il video</button>
-                            </div>
-                        </div>
-                        <div class="social-video-copy"><h3>10 software gratuiti per lavorare meglio al PC</h3><p>Una selezione pratica di strumenti per organizzarsi, creare e proteggere il proprio lavoro digitale.</p><a href="https://www.youtube.com/watch?v=ov125Ex1j-k" target="_blank" rel="noopener noreferrer">Apri su YouTube <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
-                    </article>
-                    <article class="yt-card">
-                        <div class="social-video-meta"><span>03 / PERSONALE</span><span><i class="fa-brands fa-youtube" aria-hidden="true"></i> YOUTUBE</span></div>
-                        <div class="cookie-embed" data-cookie-category="marketing">
-                            <iframe title="Video YouTube: presentazione di Giovanni Spezia" loading="lazy" data-cookie-src="https://www.youtube-nocookie.com/embed/vaCyNgExl0g?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <div class="cookie-embed-placeholder">
-                                <img src="../img/optimized/youtube-intro-thumb.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
-                                <button class="cookie-embed-enable" type="button" aria-label="Attiva il video e apri le preferenze cookie"><i class="fa-solid fa-play" aria-hidden="true"></i> Attiva il video</button>
-                            </div>
-                        </div>
-                        <div class="social-video-copy"><h3>Piacere, sono Giovanni.</h3><p>Da dove nascono le mie passioni, tra tecnologia, crescita personale e calisthenics.</p><a href="https://www.youtube.com/watch?v=vaCyNgExl0g" target="_blank" rel="noopener noreferrer">Apri su YouTube <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
-                    </article>
+                    </div>
+                    <div class="youtube-cards" id="youtubeVideoTrack" role="region" aria-label="Video YouTube di Giovanni Spezia" tabindex="0">
+                        <a class="yt-card" href="https://www.youtube.com/watch?v=vaCyNgExl0g&amp;t=2s" target="_blank" rel="noopener noreferrer" aria-label="Guarda il video di presentazione di Giovanni Spezia su YouTube">
+                            <span class="youtube-card-meta"><span>01 <i></i> PRESENTAZIONE</span><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+                            <span class="youtube-card-image"><img src="https://i.ytimg.com/vi/vaCyNgExl0g/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/vaCyNgExl0g/hqdefault.jpg" alt="Miniatura del video di presentazione di Giovanni Spezia" width="1280" height="720" loading="lazy" decoding="async"><span class="youtube-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><span class="youtube-watch">Guarda il video <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span>
+                            <span class="youtube-card-title">Piacere, sono Giovanni.</span>
+                        </a>
+                        <a class="yt-card" href="https://www.youtube.com/watch?v=ov125Ex1j-k&amp;t=1s" target="_blank" rel="noopener noreferrer" aria-label="Guarda il video sui software gratuiti per PC su YouTube">
+                            <span class="youtube-card-meta"><span>02 <i></i> TECH</span><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+                            <span class="youtube-card-image"><img src="https://i.ytimg.com/vi/ov125Ex1j-k/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/ov125Ex1j-k/hqdefault.jpg" alt="Miniatura del video sui software gratuiti per PC" width="1280" height="720" loading="lazy" decoding="async"><span class="youtube-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><span class="youtube-watch">Guarda il video <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span>
+                            <span class="youtube-card-title">10 software gratuiti per lavorare meglio al PC</span>
+                        </a>
+                        <a class="yt-card" href="https://www.youtube.com/watch?v=Yr0xwZt3X2s" target="_blank" rel="noopener noreferrer" aria-label="Guarda su YouTube il video 3 di GioSpezia">
+                            <span class="youtube-card-meta"><span>03 <i></i> VIDEO</span><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+                            <span class="youtube-card-image"><img src="https://i.ytimg.com/vi/Yr0xwZt3X2s/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/Yr0xwZt3X2s/hqdefault.jpg" alt="Miniatura del video 3 di GioSpezia" width="1280" height="720" loading="lazy" decoding="async"><span class="youtube-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><span class="youtube-watch">Guarda il video <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span>
+                            <span class="youtube-card-title">Video 03</span>
+                        </a>
+                        <a class="yt-card" href="https://www.youtube.com/watch?v=17bq_Dk-QOQ&amp;t=3s" target="_blank" rel="noopener noreferrer" aria-label="Guarda su YouTube il video 4 di GioSpezia">
+                            <span class="youtube-card-meta"><span>04 <i></i> VIDEO</span><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+                            <span class="youtube-card-image"><img src="https://i.ytimg.com/vi/17bq_Dk-QOQ/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/17bq_Dk-QOQ/hqdefault.jpg" alt="Miniatura del video 4 di GioSpezia" width="1280" height="720" loading="lazy" decoding="async"><span class="youtube-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><span class="youtube-watch">Guarda il video <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span>
+                            <span class="youtube-card-title">Video 04</span>
+                        </a>
+                        <a class="yt-card" href="https://www.youtube.com/watch?v=pjgRYRTOvKE&amp;t=63s" target="_blank" rel="noopener noreferrer" aria-label="Guarda su YouTube il video 5 di GioSpezia">
+                            <span class="youtube-card-meta"><span>05 <i></i> VIDEO</span><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+                            <span class="youtube-card-image"><img src="https://i.ytimg.com/vi/pjgRYRTOvKE/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/pjgRYRTOvKE/hqdefault.jpg" alt="Miniatura del video 5 di GioSpezia" width="1280" height="720" loading="lazy" decoding="async"><span class="youtube-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><span class="youtube-watch">Guarda il video <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span>
+                            <span class="youtube-card-title">Video 05</span>
+                        </a>
+                        <a class="yt-card" href="https://www.youtube.com/watch?v=lv4ULbEEHxg&amp;t=18s" target="_blank" rel="noopener noreferrer" aria-label="Guarda su YouTube il video 6 di GioSpezia">
+                            <span class="youtube-card-meta"><span>06 <i></i> VIDEO</span><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+                            <span class="youtube-card-image"><img src="https://i.ytimg.com/vi/lv4ULbEEHxg/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/lv4ULbEEHxg/hqdefault.jpg" alt="Miniatura del video 6 di GioSpezia" width="1280" height="720" loading="lazy" decoding="async"><span class="youtube-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><span class="youtube-watch">Guarda il video <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span>
+                            <span class="youtube-card-title">Video 06</span>
+                        </a>
+                    </div>
+                    <div class="youtube-carousel-footer"><div class="youtube-carousel-meter" aria-hidden="true"><span></span></div><a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">Visita il canale <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
                 </div>
-
-                <div class="social-section-bottom"><span>Altri video sul canale</span><a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">Visita il mio canale <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
             </div>
         </section>
 
@@ -319,7 +323,6 @@
                         <span class="footer-col-label">ESPLORA</span>
                         <a href="../">Home</a>
                         <a href="../social/">Social</a>
-                        <a href="../cinema-teatro/">Cinema &amp; Teatro</a>
                         <a href="../staffexp/">Staff Experience</a>
                         <a href="../eventi/">Eventi</a>
                         <a href="../contact/">Contatti</a>
@@ -456,6 +459,6 @@
         selectChannel(0);
     })();
     </script>
-    <script src="../js/social-polish.js?v=cali-1"></script>
+    <script src="../js/social-polish.js?v=cali-2"></script>
 </body>
 </html>

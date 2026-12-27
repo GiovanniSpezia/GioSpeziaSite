@@ -130,6 +130,25 @@
         '03 / VIDEO': '03 / VIDEO',
         '01 / NOVITÀ': '01 / NEW',
         'Nuovo video su YouTube': 'New video on YouTube',
+        'Scorri per esplorare i video': 'Scroll to explore the videos',
+        'PRESENTAZIONE': 'INTRODUCTION',
+        'TECH': 'TECH',
+        'VIDEO': 'VIDEO',
+        'Guarda il video': 'Watch video',
+        'Visita il canale': 'Visit the channel',
+        'Controlli carosello video': 'Video carousel controls',
+        'Video precedenti': 'Previous videos',
+        'Video successivi': 'Next videos',
+        'Guarda il video di presentazione di Giovanni Spezia su YouTube': 'Watch Giovanni Spezia’s introduction video on YouTube',
+        'Guarda il video sui software gratuiti per PC su YouTube': 'Watch the video about free PC software on YouTube',
+        'Guarda su YouTube il video 3 di GioSpezia': 'Watch GioSpezia video 3 on YouTube',
+        'Guarda su YouTube il video 4 di GioSpezia': 'Watch GioSpezia video 4 on YouTube',
+        'Guarda su YouTube il video 5 di GioSpezia': 'Watch GioSpezia video 5 on YouTube',
+        'Guarda su YouTube il video 6 di GioSpezia': 'Watch GioSpezia video 6 on YouTube',
+        'Video 03': 'Video 03',
+        'Video 04': 'Video 04',
+        'Video 05': 'Video 05',
+        'Video 06': 'Video 06',
         'Guarda il mio ultimo video sul canale.': 'Watch my latest video on the channel.',
         'Nuovo video di GioSpezia su YouTube': 'New GioSpezia video on YouTube',
         'Video da guardare con calma.': 'Videos to take your time with.',
@@ -193,4 +212,39 @@
 
     window.addEventListener('site-language-change', translatePageCopy);
     translatePageCopy();
+})();
+
+(() => {
+    const carousel = document.querySelector('[data-youtube-carousel]');
+    const rail = carousel?.querySelector('#youtubeVideoTrack');
+    if (!carousel || !rail) return;
+
+    const previous = carousel.querySelector('[data-youtube-prev]');
+    const next = carousel.querySelector('[data-youtube-next]');
+    const meter = carousel.querySelector('.youtube-carousel-meter');
+    const firstCard = rail.querySelector('.yt-card');
+    const step = () => firstCard
+        ? firstCard.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).gap || 0)
+        : rail.clientWidth * .8;
+    const update = () => {
+        const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+        const progress = max ? rail.scrollLeft / max : 1;
+        if (meter) meter.style.setProperty('--youtube-progress', `${Math.max(14, progress * 100)}%`);
+        if (previous) previous.disabled = rail.scrollLeft <= 2;
+        if (next) next.disabled = rail.scrollLeft >= max - 2;
+    };
+
+    previous?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    rail.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    rail.querySelectorAll('img[data-fallback]').forEach((image) => {
+        image.addEventListener('error', () => {
+            const fallback = image.dataset.fallback;
+            if (!fallback || image.src === fallback) return;
+            image.src = fallback;
+        }, { once: true });
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(rail);
+    update();
 })();

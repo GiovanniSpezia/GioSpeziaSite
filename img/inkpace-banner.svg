@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1776" height="1000" viewBox="0 0 1776 1000" role="img" aria-labelledby="title description">
+  <title id="title">Inkpace</title>
+  <desc id="description">Inkpace, practise typing calmly, on a black background.</desc>
+  <rect width="1776" height="1000" fill="#000"/>
+  <g fill="#f7f7f7">
+    <text x="530" y="452" font-family="Georgia, 'Times New Roman', serif" font-size="160">I</text>
+    <text x="680" y="452" font-family="Arial, Helvetica, sans-serif" font-size="160" font-weight="700">inkpace<tspan fill="#f58218">|</tspan></text>
+  </g>
+  <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
+    <text x="888" y="560" fill="#aaa" font-size="54" font-weight="400" letter-spacing="1">practise typing, calmly</text>
+  </g>
+</svg>

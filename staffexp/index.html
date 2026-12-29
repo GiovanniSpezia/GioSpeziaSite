@@ -1,277 +1,231 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-root="../">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>document.documentElement.classList.add('js-loading'); setTimeout(() => document.documentElement.classList.remove('js-loading'), 3500);</script>
-    <title>Esperienza Staff | GioSpezia</title>
-    <link rel="stylesheet" href="../css/style.css?v=brand-icon-fix-2">
-    <link rel="stylesheet" href="../css/street.css?v=brand-icon-fix-2">
-    <link rel="stylesheet" href="../css/polish.css?v=navbar-glass-2">
-    <link rel="stylesheet" href="../css/staff-events-polish.css?v=staff-events-6">
-    <link rel="stylesheet" href="../css/yellow-glow.css?v=loader-2">
-    <link rel="stylesheet" href="../css/glass-restyle.css?v=5">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Montserrat:wght@600&family=Roboto:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="../img/optimized/street-icon.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      // Segnala al CSS che è in corso il passaggio da una pagina all'altra.
+      const page = document.documentElement.classList;
+      addEventListener('pageswap', (e) => { if (e.viewTransition) page.add('leaving'); });
+      addEventListener('pagereveal', (e) => {
+        page.toggle('leaving', Boolean(e.viewTransition));
+        e.viewTransition?.finished.finally(() => page.remove('leaving'));
+      });
+      // Schermata di caricamento: solo entrando nel sito o ricaricando, mai tra una pagina e l'altra.
+      try {
+        const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        if ((reload || !sessionStorage.getItem('intro')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('loading');
+          setTimeout(() => document.documentElement.classList.remove('loading'), 7000);
+        }
+        sessionStorage.setItem('intro', '1');
+      } catch {}
+    })();
+  </script>
+  <title>Esperienza Staff | GioSpezia</title>
+  <meta name="description" content="I ruoli di Giovanni Spezia nelle community: moderazione, supporto, gestione e comunicazione.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://giospezia.it/staffexp/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GioSpezia">
+  <meta property="og:title" content="Esperienza Staff | GioSpezia">
+  <meta property="og:description" content="I ruoli di Giovanni Spezia nelle community: moderazione, supporto, gestione e comunicazione.">
+  <meta property="og:url" content="https://giospezia.it/staffexp/">
+  <meta property="og:image" content="https://giospezia.it/img/logo/anteprima.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/logo/gs-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="../img/logo/gs.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/logo/gs-180.png">
+  <link rel="preload" href="../fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <link rel="stylesheet" href="../css/site.css?v=7">
 </head>
-<body class="dark">
-    <script>try { if (localStorage.getItem('theme') === 'light') document.body.classList.remove('dark'); } catch (_) {}</script>
-    <canvas id="fireworksCanvas"></canvas>
+<body>
+  <div class="load" aria-hidden="true"><div class="load-bg"><span>Progetti, video e movimento.</span><b>0</b></div><svg class="mark" viewBox="3 4 52 32" aria-hidden="true"><path pathLength="1" d="M25 7H14A8 8 0 0 0 6 15V25A8 8 0 0 0 14 33H45.500A6.500 6.500 0 0 0 45.500 20H40.500A6.500 6.500 0 0 1 40.500 7H52"/><path pathLength="1" d="M17 20H26V33"/></svg></div>
+  <a class="skip" href="#main">Vai al contenuto</a>
 
-    <!-- Loader -->
-    <div id="loader-wrapper" class="loader-screen" role="status" aria-live="polite" aria-label="Caricamento del sito">
-        <div class="loader-grid" aria-hidden="true"></div>
-        <div class="loader-content">
-            <div class="loader-eyebrow"><i class="loader-status-dot" aria-hidden="true"></i> GIOSPEZIA · PERSONAL PORTFOLIO</div>
-            <h1 id="loader-text">GIOSPEZIA</h1>
-            <p id="loader-subtitle">Uno spazio per idee, progetti e movimento.</p>
-            <div class="loader-progress" role="progressbar" aria-label="Caricamento del sito" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loader-progress-fill"></span></div>
-            <div class="loader-statusline"><span id="loader-task">CARICAMENTO</span><span id="loader-percent">00%</span></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><svg class="mark" viewBox="3 4 52 32" aria-hidden="true"><path pathLength="1" d="M25 7H14A8 8 0 0 0 6 15V25A8 8 0 0 0 14 33H45.500A6.500 6.500 0 0 0 45.500 20H40.500A6.500 6.500 0 0 1 40.500 7H52"/><path pathLength="1" d="M17 20H26V33"/></svg><span>GioSpezia</span></a>
+      <nav class="nav" id="menu" aria-label="Menu principale">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../social/">Social</a></li>
+          <li><a href="../staffexp/" aria-current="page">Staff Experience</a></li>
+          <li><a href="../eventi/">Eventi</a></li>
+          <li><a href="../contact/">Contatti</a></li>
+        </ul>
+        <div class="nav-end">
+          <a class="btn" href="mailto:gio@giospezia.it"><i class="i i-envelope" aria-hidden="true"></i> gio@giospezia.it</a>
+          <div class="btns"><a class="round" href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="i i-instagram" aria-hidden="true"></i></a><a class="round" href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="i i-youtube" aria-hidden="true"></i></a><a class="round" href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="i i-linkedin-in" aria-hidden="true"></i></a><a class="round" href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="i i-github" aria-hidden="true"></i></a><div class="lang" role="group" aria-label="Lingua"><button type="button" data-lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" aria-label="English">EN</button></div></div>
         </div>
-        <div class="loader-footnote" aria-hidden="true"><span>GIOSPEZIA.IT</span><span>CREATE · MOVE · REPEAT</span></div>
+      </nav>
+      <div class="tools">
+        <button class="search" type="button" data-palette aria-label="Cerca nel sito"><i class="i i-magnifying-glass" aria-hidden="true"></i><span>Cerca</span><kbd>Ctrl K</kbd></button>
+        <div class="lang" role="group" aria-label="Lingua"><button type="button" data-lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" aria-label="English">EN</button></div>
+        <button class="round" type="button" data-theme-toggle aria-label="Cambia tema"><i class="i i-sun" aria-hidden="true"></i><i class="i i-moon" aria-hidden="true"></i></button>
+        <button class="round burger" type="button" aria-label="Apri il menu" aria-controls="menu" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page wrap split">
+      <div>
+        <h1>Dietro ogni community c’è un lavoro di squadra.</h1>
+        <p class="lead">Moderazione, supporto, gestione e comunicazione: i ruoli che ho ricoperto nei server e nelle community con cui ho collaborato.</p>
+        <div class="btns"><a class="btn" href="#esperienze">Esplora le esperienze <i class="i i-arrow-down" aria-hidden="true"></i></a><a class="btn ghost" href="../contact/">Collaboriamo</a></div>
+      </div>
+      <nav class="wall" aria-label="Loghi di alcune community del portfolio">
+        <a class="" href="#coralmc"><img src="../img/community/coralmc.webp" alt="CoralMC" decoding="async"></a>
+        <a class="" href="#nexuscraft"><img src="../img/community/nexuscraft.webp" alt="NexusCraft" decoding="async"></a>
+        <a class="on-light" href="#hemerald-network"><img src="../img/community/hemerald-network.webp" alt="Hemerald Network" decoding="async"></a>
+        <a class="" href="#storaxmc"><img src="../img/community/storaxmc.webp" alt="StoraxMC" decoding="async"></a>
+        <a class="on-dark" href="#magicpvp"><img src="../img/community/magicpvp.webp" alt="MagicPvP" decoding="async"></a>
+        <a class="" href="#carpyy-s-bunker"><img src="../img/community/carpyys-bunker.webp" alt="CARPYY's bunker" decoding="async"></a>
+        <a class="on-light" href="#cosmoverse"><img src="../img/community/cosmoverse.webp" alt="CosmoVerse" decoding="async"></a>
+        <a class="" href="#buildprofit"><img src="../img/community/buildprofit.webp" alt="BuildProfit" decoding="async"></a>
+        <a class="" href="#zshowly-community"><img src="../img/community/zshowly.webp" alt="zShowly Community" decoding="async"></a>
+        <a class="" href="#skypea"><img src="../img/community/skypea.webp" alt="SkyPea" decoding="async"></a>
+      </nav>
+    </section>
+    <div class="wrap">
+      <ul class="facts" aria-label="Riepilogo del portfolio">
+        <li><strong>10</strong><span>community e progetti</span></li>
+        <li><strong>3</strong><span>aree di esperienza</span></li>
+        <li><strong>6</strong><span>collegamenti ai proof</span></li>
+      </ul>
     </div>
 
-    <!-- Cookie Banner -->
-    <div id="cookieBox" class="cookie-banner" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" hidden>
-        <button id="closeBanner" class="cookie-close" type="button" aria-label="Chiudi il pannello cookie, potrai riaprirlo più tardi">
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-        <div class="cookie-content">
-            <div class="cookie-kicker"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PRIVACY / PREFERENZE</div>
-            <h3 id="cookieTitle">La tua privacy, sotto il tuo controllo.</h3>
-            <p id="cookieDescription">Scegli quali categorie facoltative autorizzare. Puoi aggiornare la scelta in qualsiasi momento dal pulsante Cookie.</p>
-            <div class="cookie-note">
-                <span><i class="fa-solid fa-lock" aria-hidden="true"></i> Preferenze salvate su questo dispositivo</span>
-                <a href="../privacy/#privacy-cookie">Informativa</a>
-            </div>
-            <div id="cookieChoices" class="cookie-buttons">
-                <button id="rejectCookies" class="cookie-button-secondary" type="button">Solo necessari</button>
-                <button id="customizeCookies" class="cookie-button-tertiary" type="button" aria-expanded="false" aria-controls="cookieManage">Personalizza</button>
-                <button id="acceptCookies" class="cookie-button-primary" type="button">Accetta tutti</button>
-            </div>
-            <div id="cookieManage" class="cookie-manage" hidden>
-                <h4>Gestisci le categorie</h4>
-                <div class="cookie-preference cookie-preference-required">
-                    <span><strong>Cookie necessari</strong><small>Servono al funzionamento delle preferenze.</small></span>
-                    <span class="cookie-always-on">Sempre attivi</span>
-                </div>
-                <label class="cookie-preference" for="marketing">
-                    <span><strong>Contenuti di terze parti</strong><small>Caricano i video YouTube incorporati nel sito.</small></span>
-                    <input type="checkbox" id="marketing">
-                </label>
-                <div class="cookie-manage-actions">
-                    <button id="backCookieChoices" class="cookie-button-secondary" type="button">Indietro</button>
-                    <button id="savePreferences" class="cookie-button-primary" type="button">Salva preferenze</button>
-                </div>
-            </div>
+    <section class="sec wrap" id="esperienze">
+      <div class="head"><h2>Esperienze e ruoli</h2><p>Ogni progetto è una sfida diversa. Filtra le esperienze per scoprire dove ho lavorato e con quale responsabilità.</p></div>
+      <div class="bar">
+        <div class="pills" role="group" aria-label="Filtra le esperienze" data-filter-for="#staff-list" data-count="esperienza|esperienze">
+          <button class="pill" type="button" data-filter="all" aria-pressed="true">Tutte</button>
+          <button class="pill" type="button" data-filter="support" aria-pressed="false">Supporto</button>
+          <button class="pill" type="button" data-filter="management" aria-pressed="false">Gestione</button>
+          <button class="pill" type="button" data-filter="social" aria-pressed="false">Social</button>
         </div>
-    </div>
-    <button id="reopenButton" class="cookie-reopen" type="button" aria-label="Apri le preferenze cookie" hidden>
-        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Cookie</span>
-    </button>
-    
-    <!-- Contenuto principale -->
-    <div id="content">
-        <header class="navbar">
-            <div class="container">
-                <div class="logo">
-                    <a href="../"><img class="brand-icon" src="../img/optimized/icon.png" alt="" width="48" height="48" decoding="async">GioSpezia</a>
-                </div>
-                <nav>
-                    <ul class="nav-links" id="primary-navigation">
-                        <li><a href="../" class="nav-link">Home</a></li>
-                        <li><a href="../social/" class="nav-link">Social</a></li>
-                        <li><a href="../staffexp/" class="nav-link active">Staff Experience</a></li>
-                        <li><a href="../eventi/" class="nav-link">Eventi</a></li>
-                        <li><a href="../contact/" class="nav-link">Contatti</a></li>
-                        <!-- Nuovo elemento per il toggle tema solo su mobile -->
-                        <li class="mobile-theme-toggle">
-                            <button class="theme-toggle" aria-label="Cambia tema" aria-pressed="false">
-                                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="5"/>
-                                    <line x1="12" y1="1" x2="12" y2="3"/>
-                                    <line x1="12" y1="21" x2="12" y2="23"/>
-                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                                    <line x1="1" y1="12" x2="3" y2="12"/>
-                                    <line x1="21" y1="12" x2="23" y2="12"/>
-                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                                </svg>
-                                <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                                </svg>
-                            </button>
-                        </li>
-                    </ul>
-                </nav>
-                <button class="hamburger" type="button" aria-label="Apri il menu" aria-controls="primary-navigation" aria-expanded="false">
-                    <span></span><span></span><span></span>
-                </button>
-                <!-- Theme Toggle Button per desktop -->
-                <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema" aria-pressed="false">
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"/>
-                        <line x1="12" y1="1" x2="12" y2="3"/>
-                        <line x1="12" y1="21" x2="12" y2="23"/>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                        <line x1="1" y1="12" x2="3" y2="12"/>
-                        <line x1="21" y1="12" x2="23" y2="12"/>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                    </svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                </button>
-            </div>
-        </header>
+        <output aria-live="polite"></output>
+      </div>
+      <div class="staffs" id="staff-list">
+        <article class="staff" id="coralmc" data-cat="support management social">
+          <div class="logo"><img src="../img/community/coralmc.webp" alt="Logo CoralMC" loading="lazy" decoding="async"></div>
+          <span class="kind">Supporto · Gestione · Social</span>
+          <h3>CoralMC</h3>
+          <p>SrMod · SS Verified · Community Manager · Social Media Manager · Survival Staff · Auth Staff</p>
+          <button class="link" type="button" data-proofs="coralmc/ArYJQJP.png,coralmc/GGZv97X.jpeg,coralmc/iSRlGLd.jpeg,coralmc/vzC1GdJ.png" aria-label="Vedi i proof: CoralMC"><span>Vedi i proof</span> <i class="i i-images" aria-hidden="true"></i></button>
+        </article>
+        <article class="staff" id="nexuscraft" data-cat="support">
+          <div class="logo"><img src="../img/community/nexuscraft.webp" alt="Logo NexusCraft" loading="lazy" decoding="async"></div>
+          <span class="kind">Supporto</span>
+          <h3>NexusCraft</h3>
+          <p>Helper · SS Verified</p>
+        </article>
+        <article class="staff" id="hemerald-network" data-cat="support">
+          <div class="logo on-light"><img src="../img/community/hemerald-network.webp" alt="Logo Hemerald Network" loading="lazy" decoding="async"></div>
+          <span class="kind">Supporto</span>
+          <h3>Hemerald Network</h3>
+          <p>Helper · Supporter</p>
+          <button class="link" type="button" data-proofs="hemerald/727f151ffe758f83f9b7ccb528f08337.png" aria-label="Vedi i proof: Hemerald Network"><span>Vedi i proof</span> <i class="i i-images" aria-hidden="true"></i></button>
+        </article>
+        <article class="staff" id="storaxmc" data-cat="support">
+          <div class="logo"><img src="../img/community/storaxmc.webp" alt="Logo StoraxMC" loading="lazy" decoding="async"></div>
+          <span class="kind">Supporto</span>
+          <h3>StoraxMC</h3>
+          <p>SrMod · Supporter</p>
+        </article>
+        <article class="staff" id="magicpvp" data-cat="management social">
+          <div class="logo on-dark"><img src="../img/community/magicpvp.webp" alt="Logo MagicPvP" loading="lazy" decoding="async"></div>
+          <span class="kind">Gestione · Social</span>
+          <h3>MagicPvP</h3>
+          <p>Admin · Staff Manager · Social Manager</p>
+          <button class="link" type="button" data-proofs="magicpvp/kEwzowI.png" aria-label="Vedi i proof: MagicPvP"><span>Vedi i proof</span> <i class="i i-images" aria-hidden="true"></i></button>
+        </article>
+        <article class="staff" id="carpyy-s-bunker" data-cat="support">
+          <div class="logo"><img src="../img/community/carpyys-bunker.webp" alt="Logo CARPYY's bunker" loading="lazy" decoding="async"></div>
+          <span class="kind">Supporto</span>
+          <h3>CARPYY's bunker</h3>
+          <p>Helper</p>
+        </article>
+        <article class="staff" id="cosmoverse" data-cat="management social">
+          <div class="logo on-light"><img src="../img/community/cosmoverse.webp" alt="Logo CosmoVerse" loading="lazy" decoding="async"></div>
+          <span class="kind">Gestione · Social</span>
+          <h3>CosmoVerse</h3>
+          <p>Admin · Staff Manager · Social Media Manager · Discord Manager</p>
+        </article>
+        <article class="staff" id="buildprofit" data-cat="management social">
+          <div class="logo"><img src="../img/community/buildprofit.webp" alt="Logo BuildProfit" loading="lazy" decoding="async"></div>
+          <span class="kind">Gestione · Social</span>
+          <h3>BuildProfit</h3>
+          <p>Social Media Manager · Community Manager · Developer</p>
+          <button class="link" type="button" data-proofs="buildprofit/y7idbhP.png" aria-label="Vedi i proof: BuildProfit"><span>Vedi i proof</span> <i class="i i-images" aria-hidden="true"></i></button>
+        </article>
+        <article class="staff" id="zshowly-community" data-cat="management">
+          <div class="logo"><img src="../img/community/zshowly.webp" alt="Logo zShowly Community" loading="lazy" decoding="async"></div>
+          <span class="kind">Gestione</span>
+          <h3>zShowly Community</h3>
+          <p>Management · Head Admin · Staff Manager</p>
+          <button class="link" type="button" data-proofs="zshowly/9SqgbBa.png" aria-label="Vedi i proof: zShowly Community"><span>Vedi i proof</span> <i class="i i-images" aria-hidden="true"></i></button>
+        </article>
+        <article class="staff" id="skypea" data-cat="support">
+          <div class="logo"><img src="../img/community/skypea.webp" alt="Logo SkyPea" loading="lazy" decoding="async"></div>
+          <span class="kind">Supporto</span>
+          <h3>SkyPea</h3>
+          <p>Helper · SS Verified</p>
+          <button class="link" type="button" data-proofs="skypea/QZX98jV.png" aria-label="Vedi i proof: SkyPea"><span>Vedi i proof</span> <i class="i i-images" aria-hidden="true"></i></button>
+        </article>
+      </div>
+    </section>
 
-        <section id="projects" class="projects-section staff-experience-section">
-            <div class="container">
-                <div class="staff-hero">
-                    <div class="staff-hero-copy">
-                        <div class="staff-badge"><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>Staff Experience</span></div>
-                        <span class="staff-edition">COMMUNITY / ESPERIENZE SUL CAMPO</span>
-                        <h1>Dietro ogni community c’è un lavoro di squadra<span>.</span></h1>
-                        <p>Moderazione, supporto, gestione e comunicazione: i ruoli che ho ricoperto nei server e nelle community con cui ho collaborato.</p>
-                        <div class="staff-hero-actions">
-                            <a href="#proofs" class="btn-secondary">Esplora le esperienze <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                            <a href="../contact/" class="staff-link-secondary">Collaboriamo <i class="fa-solid fa-images" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                    <div class="staff-hero-art" aria-label="Loghi di alcune community del portfolio">
-                        <div class="staff-art-main"><img src="../img/optimized/coralmc.webp" alt="CoralMC" width="633" height="353" decoding="async"><span>01 / COMMUNITY</span></div>
-                        <div class="staff-art-small staff-art-small-one"><img src="../img/optimized/nexuscraft.webp" alt="NexusCraft" width="500" height="500" decoding="async"></div>
-                        <div class="staff-art-small staff-art-small-two"><img src="../img/optimized/BuildProfit.webp" alt="BuildProfit" width="1080" height="1080" decoding="async"></div>
-                    </div>
-                </div>
-
-                <div class="staff-stats" aria-label="Riepilogo del portfolio">
-                    <div class="staff-stat"><strong>10</strong><span>community e progetti</span></div>
-                    <div class="staff-stat"><strong>03</strong><span>aree di esperienza</span></div>
-                    <div class="staff-stat"><strong>06</strong><span>collegamenti ai proof</span></div>
-                </div>
-
-                <div class="staff-archive">
-                    <div class="staff-archive-heading">
-                        <div><span class="staff-edition">L'ARCHIVIO / 01—10</span><h2>Esperienze e ruoli</h2></div>
-                        <p>Ogni progetto è una sfida diversa. Filtra le esperienze per scoprire dove ho lavorato e con quale responsabilità.</p>
-                    </div>
-                    <div class="staff-toolbar" role="group" aria-label="Filtra le esperienze">
-                        <button class="staff-filter is-active" type="button" data-staff-filter="all" aria-pressed="true">Tutte</button>
-                        <button class="staff-filter" type="button" data-staff-filter="support" aria-pressed="false">Supporto</button>
-                        <button class="staff-filter" type="button" data-staff-filter="management" aria-pressed="false">Gestione</button>
-                        <button class="staff-filter" type="button" data-staff-filter="social" aria-pressed="false">Social</button>
-                        <span class="staff-count" aria-live="polite"></span>
-                    </div>
-                    <div class="projects-grid" id="proofs">
-                        <article class="project-card staff-card staff-card-featured" data-staff-category="support management social">
-                            <div class="staff-card-media"><img src="../img/optimized/coralmc.webp" alt="Logo CoralMC" width="633" height="353" loading="lazy" decoding="async"><span>01 / 10</span></div>
-                            <div class="project-info"><span class="staff-card-type">Supporto · Gestione · Social</span><h3>CoralMC</h3><p>SrMod · SS Verified · Community Manager · Social Media Manager · Survival Staff · Auth Staff</p><a href="#coralmc-proofs" class="staff-proof-link" data-proof-gallery="coralmc" data-proof-images="ArYJQJP.png,GGZv97X.jpeg,iSRlGLd.jpeg,vzC1GdJ.png">Vedi i proof <i class="fa-solid fa-images" aria-hidden="true"></i></a></div>
-                        </article>
-                        <article class="project-card staff-card" data-staff-category="support">
-                            <div class="staff-card-media"><img src="../img/optimized/nexuscraft.webp" alt="Logo NexusCraft" width="500" height="500" loading="lazy" decoding="async"><span>02 / 10</span></div>
-                            <div class="project-info"><span class="staff-card-type">Supporto</span><h3>NexusCraft</h3><p>Helper · SS Verified</p></div>
-                        </article>
-                        <article class="project-card staff-card" data-staff-category="support">
-                            <div class="staff-card-media"><img src="../img/optimized/hemeraldnetwork.webp" alt="Logo Hemerald Network" width="378" height="386" loading="lazy" decoding="async"><span>03 / 10</span></div>
-                            <div class="project-info"><span class="staff-card-type">Supporto</span><h3>Hemerald Network</h3><p>Helper · Supporter</p><a href="#hemerald-proofs" class="staff-proof-link" data-proof-gallery="hemerald" data-proof-images="727f151ffe758f83f9b7ccb528f08337.png">Vedi i proof <i class="fa-solid fa-images" aria-hidden="true"></i></a></div>
-                        </article>
-                        <article class="project-card staff-card" data-staff-category="support">
-                            <div class="staff-card-media"><img src="../img/optimized/storaxmc.webp" alt="Logo StoraxMC" width="640" height="640" loading="lazy" decoding="async"><span>04 / 10</span></div>
-                            <div class="project-info"><span class="staff-card-type">Supporto</span><h3>StoraxMC</h3><p>SrMod · Supporter</p></div>
-                        </article>
-                        <article class="project-card staff-card" data-staff-category="management social">
-                            <div class="staff-card-media"><img src="../img/optimized/magicpvp.webp" alt="Logo MagicPvP" width="416" height="309" loading="lazy" decoding="async"><span>05 / 10</span></div>
-                            <div class="project-info"><span class="staff-card-type">Gestione · Social</span><h3>MagicPvP</h3><p>Admin · Staff Manager · Social Manager</p><a href="#magicpvp-proofs" class="staff-proof-link" data-proof-gallery="magicpvp" data-proof-images="kEwzowI.png">Vedi i proof <i class="fa-solid fa-images" aria-hidden="true"></i></a></div>
-                        </article>
-                        <article class="project-card staff-card" data-staff-category="support">
-                            <div class="staff-card-media"><img src="../img/optimized/CARPYY's bunker.webp" alt="Logo CARPYY's bunker" loading="lazy" decoding="async"><span>06 / 10</span></div>
-                            <div class="project-info"><span class="staff-card-type">Supporto</span><h3>CARPYY's bunker</h3><p>Helper</p></div>
-                        </article>
-                        <article class="project-card staff-card" data-staff-category="management social">
-                            <div class="staff-card-media"><img src="../img/optimized/cosmoverse.webp" alt="Logo CosmoVerse" width="428" height="373" loading="lazy" decoding="async"><span>07 / 10</span></div>
-                            <div class="project-info"><span class="staff-card-type">Gestione · Social</span><h3>CosmoVerse</h3><p>Admin · Staff Manager · Social Media Manager · Discord Manager</p></div>
-                        </article>
-                        <article class="project-card staff-card" data-staff-category="management social">
-                            <div class="staff-card-media"><img src="../img/optimized/BuildProfit.webp" alt="Logo BuildProfit" width="1080" height="1080" loading="lazy" decoding="async"><span>08 / 10</span></div>
-                            <div class="project-info"><span class="staff-card-type">Gestione · Social</span><h3>BuildProfit</h3><p>Social Media Manager · Community Manager · Developer</p><a href="#buildprofit-proofs" class="staff-proof-link" data-proof-gallery="buildprofit" data-proof-images="y7idbhP.png">Vedi i proof <i class="fa-solid fa-images" aria-hidden="true"></i></a></div>
-                        </article>
-                        <article class="project-card staff-card" data-staff-category="management">
-                            <div class="staff-card-media"><img src="../img/optimized/zShowly.webp" alt="Logo zShowly Community" width="640" height="640" loading="lazy" decoding="async"><span>09 / 10</span></div>
-                            <div class="project-info"><span class="staff-card-type">Gestione</span><h3>zShowly Community</h3><p>Management · Head Admin · Staff Manager</p><a href="#zshowly-proofs" class="staff-proof-link" data-proof-gallery="zshowly" data-proof-images="9SqgbBa.png">Vedi i proof <i class="fa-solid fa-images" aria-hidden="true"></i></a></div>
-                        </article>
-                        <article class="project-card staff-card" data-staff-category="support">
-                            <div class="staff-card-media"><img src="../img/optimized/SkyPea.webp" alt="Logo SkyPea" width="640" height="640" loading="lazy" decoding="async"><span>10 / 10</span></div>
-                            <div class="project-info"><span class="staff-card-type">Supporto</span><h3>SkyPea</h3><p>Helper · SS Verified</p><a href="#skypea-proofs" class="staff-proof-link" data-proof-gallery="skypea" data-proof-images="QZX98jV.png">Vedi i proof <i class="fa-solid fa-images" aria-hidden="true"></i></a></div>
-                        </article>
-                    </div>
-                </div>
-                <aside class="staff-outro">
-                    <span class="staff-edition">LAVORIAMO INSIEME / NEXT STEP</span>
-                    <h2>Hai una community da far crescere?</h2>
-                    <p>Raccontami il progetto e troviamo il modo giusto per collaborare.</p>
-                    <a href="../contact/" class="btn-secondary">Parliamone <i class="fa-solid fa-images" aria-hidden="true"></i></a>
-                </aside>
-            </div>
-        </section>
-    </div>
-    <!-- Footer -->
-    <footer class="footer site-footer">
-            <div class="footer-shell">
-                <div class="footer-top">
-                    <div class="footer-identity">
-                        <a class="footer-brand" href="../">Gio<span>Spezia.</span></a>
-                        <p class="footer-statement">Progetti, persone e idee in movimento.</p>
-                    </div>
-                    <nav class="footer-col" aria-label="Esplora il sito">
-                        <span class="footer-col-label">ESPLORA</span>
-                        <a href="../">Home</a>
-                        <a href="../social/">Social</a>
-                        <a href="../staffexp/">Staff Experience</a>
-                        <a href="../eventi/">Eventi</a>
-                        <a href="../contact/">Contatti</a>
-                    </nav>
-                    <div class="footer-col">
-                        <span class="footer-col-label">SEGUIMI</span>
-                        <a href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-                        <a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-                        <a href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                        <a href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    </div>
-                </div>
-                <div class="footer-bottom">
-                    <small>© <span data-site-year>2026</span> Giovanni Spezia. Tutti i diritti riservati.</small>
-                    <a href="mailto:gio@giospezia.it">gio@giospezia.it</a>
-                    <a href="../privacy/">Informativa sulla privacy</a>
-                </div>
-            </div>
-        </footer>
-
-    <dialog class="staff-proof-lightbox" aria-labelledby="staff-proof-title" data-staff-proof-lightbox>
-        <button class="staff-proof-close" type="button" data-proof-close aria-label="Chiudi i proof"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        <div class="staff-proof-image-wrap" data-proof-swipe><img data-proof-image alt=""><button class="staff-proof-zoom" type="button" data-proof-zoom aria-pressed="false"><i class="fa-solid fa-expand" aria-hidden="true"></i><span>Ingrandisci</span></button></div>
-        <div class="staff-proof-panel">
-            <div class="staff-proof-topline"><span>STAFF EXPERIENCE / PROOF</span><span data-proof-count aria-live="polite"></span></div>
-            <div class="staff-proof-heading"><span class="staff-proof-eyebrow">DOCUMENTAZIONE / <span data-proof-community></span></span><h2 id="staff-proof-title" data-proof-title></h2><p data-proof-caption>Documentazione dell’esperienza e del ruolo ricoperto.</p></div>
-            <div class="staff-proof-thumbnails" role="group" aria-label="Scegli una foto" data-proof-thumbnails></div>
-            <div class="staff-proof-progress" aria-hidden="true"><span></span></div>
-            <div class="staff-proof-controls"><button type="button" data-proof-prev aria-label="Foto precedente"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Indietro</span></button><button type="button" data-proof-next><span>Avanti</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+    <section class="cta sm sec" id="contact">
+      <div class="wrap">
+        <h2>Hai una community da far crescere?</h2>
+        <div>
+          <p>Raccontami il progetto e troviamo il modo giusto per collaborare.</p>
+          <div class="btns"><a class="btn" href="../contact/">Parliamone <i class="i i-arrow-right" aria-hidden="true"></i></a><button class="btn ghost" type="button" data-copy="gio@giospezia.it">gio@giospezia.it <i class="i i-copy" aria-hidden="true"></i></button></div>
         </div>
-    </dialog>
-    <!-- Back to Top Button -->
-    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+      </div>
+    </section>
+  </main>
 
-    <!-- JavaScript -->
-    <script src="../js/language.js?v=cinema-2"></script>
-    <script src="../js/script.js?v=glass-interaction-2"></script>
-    <script src="../js/staff-events-polish.js?v=staff-events-3"></script>
-    <script src="../js/staff-proof-gallery.js?v=3"></script>
+  <footer class="foot wrap">
+    <div class="foot-top">
+      <p class="say">Progetti, persone e idee in movimento.</p>
+      <nav aria-label="Esplora il sito">
+        <h2>Esplora</h2>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../social/">Social</a></li>
+          <li><a href="../staffexp/">Staff Experience</a></li>
+          <li><a href="../eventi/">Eventi</a></li>
+          <li><a href="../contact/">Contatti</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Seguimi</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-end">
+      <small>© <span data-year>2026</span> <span>Giovanni Spezia. Tutti i diritti riservati.</span></small>
+      <a href="mailto:gio@giospezia.it">gio@giospezia.it</a>
+      <a href="../privacy/">Informativa sulla privacy</a>
+      <button type="button" data-cookies>Cookie</button>
+    </div>
+    <div class="wordmark" aria-hidden="true"><div class="react"><span>GioSpezia</span></div></div>
+  </footer>
+
+  <script src="../js/i18n.js?v=7"></script>
+  <script src="../js/site.js?v=7"></script>
 </body>
 </html>

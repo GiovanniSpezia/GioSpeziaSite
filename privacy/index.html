@@ -1,258 +1,144 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-root="../">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>document.documentElement.classList.add('js-loading'); setTimeout(() => document.documentElement.classList.remove('js-loading'), 3500);</script>
-    <title>Privacy | GioSpezia</title>
-    <link rel="stylesheet" href="../css/style.css?v=brand-icon-fix-2">
-    <link rel="stylesheet" href="../css/street.css?v=brand-icon-fix-2">
-    <link rel="stylesheet" href="../css/polish.css?v=navbar-glass-2">
-    <link rel="stylesheet" href="../css/utility-polish.css?v=utility-5">
-    <link rel="stylesheet" href="../css/yellow-glow.css?v=loader-2">
-    <link rel="stylesheet" href="../css/glass-restyle.css?v=5">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Montserrat:wght@600&family=Roboto:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="../img/optimized/street-icon.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      // Segnala al CSS che è in corso il passaggio da una pagina all'altra.
+      const page = document.documentElement.classList;
+      addEventListener('pageswap', (e) => { if (e.viewTransition) page.add('leaving'); });
+      addEventListener('pagereveal', (e) => {
+        page.toggle('leaving', Boolean(e.viewTransition));
+        e.viewTransition?.finished.finally(() => page.remove('leaving'));
+      });
+      // Schermata di caricamento: solo entrando nel sito o ricaricando, mai tra una pagina e l'altra.
+      try {
+        const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        if ((reload || !sessionStorage.getItem('intro')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('loading');
+          setTimeout(() => document.documentElement.classList.remove('loading'), 7000);
+        }
+        sessionStorage.setItem('intro', '1');
+      } catch {}
+    })();
+  </script>
+  <title>Privacy | GioSpezia</title>
+  <meta name="description" content="Informativa sulla privacy e sui cookie di GioSpezia.it.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://giospezia.it/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GioSpezia">
+  <meta property="og:title" content="Privacy | GioSpezia">
+  <meta property="og:description" content="Informativa sulla privacy e sui cookie di GioSpezia.it.">
+  <meta property="og:url" content="https://giospezia.it/privacy/">
+  <meta property="og:image" content="https://giospezia.it/img/logo/anteprima.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/logo/gs-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="../img/logo/gs.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/logo/gs-180.png">
+  <link rel="preload" href="../fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <link rel="stylesheet" href="../css/site.css?v=7">
 </head>
-<body class="dark">
-    <script>try { if (localStorage.getItem('theme') === 'light') document.body.classList.remove('dark'); } catch (_) {}</script>
-    <canvas id="fireworksCanvas"></canvas>
+<body>
+  <div class="load" aria-hidden="true"><div class="load-bg"><span>Progetti, video e movimento.</span><b>0</b></div><svg class="mark" viewBox="3 4 52 32" aria-hidden="true"><path pathLength="1" d="M25 7H14A8 8 0 0 0 6 15V25A8 8 0 0 0 14 33H45.500A6.500 6.500 0 0 0 45.500 20H40.500A6.500 6.500 0 0 1 40.500 7H52"/><path pathLength="1" d="M17 20H26V33"/></svg></div>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <div class="read" aria-hidden="true"></div>
 
-    <!-- Loader -->
-    <div id="loader-wrapper" class="loader-screen" role="status" aria-live="polite" aria-label="Caricamento del sito">
-        <div class="loader-grid" aria-hidden="true"></div>
-        <div class="loader-content">
-            <div class="loader-eyebrow"><i class="loader-status-dot" aria-hidden="true"></i> GIOSPEZIA · PERSONAL PORTFOLIO</div>
-            <h1 id="loader-text">GIOSPEZIA</h1>
-            <p id="loader-subtitle">Uno spazio per idee, progetti e movimento.</p>
-            <div class="loader-progress" role="progressbar" aria-label="Caricamento del sito" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loader-progress-fill"></span></div>
-            <div class="loader-statusline"><span id="loader-task">CARICAMENTO</span><span id="loader-percent">00%</span></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><svg class="mark" viewBox="3 4 52 32" aria-hidden="true"><path pathLength="1" d="M25 7H14A8 8 0 0 0 6 15V25A8 8 0 0 0 14 33H45.500A6.500 6.500 0 0 0 45.500 20H40.500A6.500 6.500 0 0 1 40.500 7H52"/><path pathLength="1" d="M17 20H26V33"/></svg><span>GioSpezia</span></a>
+      <nav class="nav" id="menu" aria-label="Menu principale">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../social/">Social</a></li>
+          <li><a href="../staffexp/">Staff Experience</a></li>
+          <li><a href="../eventi/">Eventi</a></li>
+          <li><a href="../contact/">Contatti</a></li>
+        </ul>
+        <div class="nav-end">
+          <a class="btn" href="mailto:gio@giospezia.it"><i class="i i-envelope" aria-hidden="true"></i> gio@giospezia.it</a>
+          <div class="btns"><a class="round" href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="i i-instagram" aria-hidden="true"></i></a><a class="round" href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="i i-youtube" aria-hidden="true"></i></a><a class="round" href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="i i-linkedin-in" aria-hidden="true"></i></a><a class="round" href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="i i-github" aria-hidden="true"></i></a><div class="lang" role="group" aria-label="Lingua"><button type="button" data-lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" aria-label="English">EN</button></div></div>
         </div>
-        <div class="loader-footnote" aria-hidden="true"><span>GIOSPEZIA.IT</span><span>CREATE · MOVE · REPEAT</span></div>
+      </nav>
+      <div class="tools">
+        <button class="search" type="button" data-palette aria-label="Cerca nel sito"><i class="i i-magnifying-glass" aria-hidden="true"></i><span>Cerca</span><kbd>Ctrl K</kbd></button>
+        <div class="lang" role="group" aria-label="Lingua"><button type="button" data-lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" aria-label="English">EN</button></div>
+        <button class="round" type="button" data-theme-toggle aria-label="Cambia tema"><i class="i i-sun" aria-hidden="true"></i><i class="i i-moon" aria-hidden="true"></i></button>
+        <button class="round burger" type="button" aria-label="Apri il menu" aria-controls="menu" aria-expanded="false"></button>
+      </div>
     </div>
+  </header>
 
-    <!-- Cookie Banner -->
-    <div id="cookieBox" class="cookie-banner" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" hidden>
-        <button id="closeBanner" class="cookie-close" type="button" aria-label="Chiudi il pannello cookie, potrai riaprirlo più tardi">
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-        <div class="cookie-content">
-            <div class="cookie-kicker"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PRIVACY / PREFERENZE</div>
-            <h3 id="cookieTitle">La tua privacy, sotto il tuo controllo.</h3>
-            <p id="cookieDescription">Scegli quali categorie facoltative autorizzare. Puoi aggiornare la scelta in qualsiasi momento dal pulsante Cookie.</p>
-            <div class="cookie-note">
-                <span><i class="fa-solid fa-lock" aria-hidden="true"></i> Preferenze salvate su questo dispositivo</span>
-                <a href="../privacy/#privacy-cookie">Informativa</a>
-            </div>
-            <div id="cookieChoices" class="cookie-buttons">
-                <button id="rejectCookies" class="cookie-button-secondary" type="button">Solo necessari</button>
-                <button id="customizeCookies" class="cookie-button-tertiary" type="button" aria-expanded="false" aria-controls="cookieManage">Personalizza</button>
-                <button id="acceptCookies" class="cookie-button-primary" type="button">Accetta tutti</button>
-            </div>
-            <div id="cookieManage" class="cookie-manage" hidden>
-                <h4>Gestisci le categorie</h4>
-                <div class="cookie-preference cookie-preference-required">
-                    <span><strong>Cookie necessari</strong><small>Servono al funzionamento delle preferenze.</small></span>
-                    <span class="cookie-always-on">Sempre attivi</span>
-                </div>
-                <label class="cookie-preference" for="marketing">
-                    <span><strong>Contenuti di terze parti</strong><small>Caricano i video YouTube incorporati nel sito.</small></span>
-                    <input type="checkbox" id="marketing">
-                </label>
-                <div class="cookie-manage-actions">
-                    <button id="backCookieChoices" class="cookie-button-secondary" type="button">Indietro</button>
-                    <button id="savePreferences" class="cookie-button-primary" type="button">Salva preferenze</button>
-                </div>
-            </div>
-        </div>
+  <main id="main">
+<section class="page wrap">
+      <h1>Informativa sulla Privacy</h1>
+      <p class="lead">In questa pagina trovi in modo chiaro quali dati vengono trattati, per quali finalità e come puoi esercitare i tuoi diritti.</p>
+      <p style="margin-bottom:24px"><span class="muted">Ultimo aggiornamento:</span> 28/03/2025</p>
+      <ul class="tags"><li><i class="i i-shield-halved" aria-hidden="true"></i>Preferenze nel browser</li><li><i class="i i-play" aria-hidden="true"></i>Video dopo la tua scelta</li><li><i class="i i-envelope" aria-hidden="true"></i>Contatto via email</li></ul>
+    </section>
+    <section class="wrap legal">
+      <nav class="toc" aria-label="Indice informativa privacy">
+        <a href="#privacy-introduzione">Introduzione</a>
+        <a href="#privacy-titolare">Titolare</a>
+        <a href="#privacy-dati">Dati raccolti</a>
+        <a href="#privacy-cookie">Cookie</a>
+        <a href="#privacy-finalita">Finalità</a>
+        <a href="#privacy-diritti">Diritti</a>
+        <a href="#privacy-modifiche">Modifiche</a>
+      </nav>
+      <div>
+        <article id="privacy-introduzione"><h2>Introduzione</h2><p>Questa informativa descrive il trattamento dei dati personali degli utenti che visitano il sito web GioSpezia.</p></article>
+        <article id="privacy-titolare"><h2>Titolare del Trattamento</h2><p><strong>Nome:</strong> Giovanni Spezia</p><p><strong>Email:</strong> <a href="mailto:gio@giospezia.it">gio@giospezia.it</a></p></article>
+        <article id="privacy-dati"><h2>Dati Personali Raccolti</h2><ul><li>Indirizzo IP</li><li>Tipo di browser e versione</li><li>Pagine visitate e URL di provenienza</li><li>Data e ora di accesso</li></ul></article>
+        <article id="privacy-cookie"><h2>Cookie e Tecnologie Simili</h2><p>La scelta sulle preferenze viene memorizzata in questo browser tramite localStorage. I video YouTube incorporati restano bloccati finché non autorizzi i contenuti di terze parti; quando li attivi, YouTube può trattare dati secondo le proprie informative. Puoi modificare o revocare la scelta dal pulsante Cookie presente nel sito. Al momento non sono attivi strumenti analitici proprietari.</p></article>
+        <article id="privacy-finalita"><h2>Finalità del Trattamento</h2><p>I dati sono utilizzati per il funzionamento e la sicurezza del sito. Eventuali dati trattati dai video incorporati dipendono dalla tua scelta e dal servizio YouTube.</p></article>
+        <article id="privacy-diritti"><h2>Diritti dell'Utente</h2><p>Puoi richiedere informazioni sui tuoi dati personali contattando: <a href="mailto:gio@giospezia.it">gio@giospezia.it</a></p></article>
+        <article id="privacy-modifiche"><h2>Modifiche alla Privacy Policy</h2><p>Questa informativa può essere aggiornata. Ti invitiamo a controllare periodicamente questa pagina.</p></article>
+      </div>
+    </section>
+    <section class="sec wrap">
+      <div class="head" style="margin:0"><h2>Vuoi gestire i cookie?</h2><div><p class="muted" style="margin-bottom:20px">Puoi modificare le preferenze per i contenuti di terze parti in qualsiasi momento.</p><div class="btns"><button class="btn" type="button" data-cookies><i class="i i-sliders" aria-hidden="true"></i> Gestisci le preferenze</button><a class="btn ghost" href="mailto:gio@giospezia.it?subject=Informazioni%20privacy">Hai una domanda?</a></div></div></div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <div class="foot-top">
+      <p class="say">Progetti, persone e idee in movimento.</p>
+      <nav aria-label="Esplora il sito">
+        <h2>Esplora</h2>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../social/">Social</a></li>
+          <li><a href="../staffexp/">Staff Experience</a></li>
+          <li><a href="../eventi/">Eventi</a></li>
+          <li><a href="../contact/">Contatti</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Seguimi</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
     </div>
-    <button id="reopenButton" class="cookie-reopen" type="button" aria-label="Apri le preferenze cookie" hidden>
-        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Cookie</span>
-    </button>
-    
-    <!-- Contenuto principale -->
-    <div id="content">
-        <header class="navbar">
-            <div class="container">
-                <div class="logo">
-                    <a href="../"><img class="brand-icon" src="../img/optimized/icon.png" alt="" width="48" height="48" decoding="async">GioSpezia</a>
-                </div>
-                <nav>
-                    <ul class="nav-links" id="primary-navigation">
-                        <li><a href="../" class="nav-link">Home</a></li>
-                        <li><a href="../social/" class="nav-link">Social</a></li>
-                        <li><a href="../staffexp/" class="nav-link">Staff Experience</a></li>
-                        <li><a href="../eventi/" class="nav-link">Eventi</a></li>
-                        <li><a href="../contact/" class="nav-link">Contatti</a></li>
-                        <!-- Nuovo elemento per il toggle tema solo su mobile -->
-                        <li class="mobile-theme-toggle">
-                            <button class="theme-toggle" aria-label="Cambia tema" aria-pressed="false">
-                                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="5"/>
-                                    <line x1="12" y1="1" x2="12" y2="3"/>
-                                    <line x1="12" y1="21" x2="12" y2="23"/>
-                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                                    <line x1="1" y1="12" x2="3" y2="12"/>
-                                    <line x1="21" y1="12" x2="23" y2="12"/>
-                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                                </svg>
-                                <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                                </svg>
-                            </button>
-                        </li>
-                    </ul>
-                </nav>
-                <button class="hamburger" type="button" aria-label="Apri il menu" aria-controls="primary-navigation" aria-expanded="false">
-                    <span></span><span></span><span></span>
-                </button>
-                <!-- Theme Toggle Button per desktop -->
-                <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema" aria-pressed="false">
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"/>
-                        <line x1="12" y1="1" x2="12" y2="3"/>
-                        <line x1="12" y1="21" x2="12" y2="23"/>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                        <line x1="1" y1="12" x2="3" y2="12"/>
-                        <line x1="21" y1="12" x2="23" y2="12"/>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                    </svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                </button>
-            </div>
-        </header>
-
-        <!-- Sezione Privacy Policy con grafica migliorata -->
-        <main id="privacy" class="privacy-section">
-            <div class="container privacy-container">
-                <div class="privacy-read-progress" aria-hidden="true"><span id="privacy-read-progress-fill"></span></div>
-                <div class="privacy-hero">
-                    <div class="privacy-hero-number" aria-hidden="true">07<span>SEZIONI</span></div>
-                    <div class="privacy-badge">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span>Trasparenza e protezione dati</span>
-                    </div>
-                    <h1 class="privacy-title">Informativa sulla Privacy</h1>
-                    <p class="privacy-summary">In questa pagina trovi in modo chiaro quali dati vengono trattati, per quali finalità e come puoi esercitare i tuoi diritti.</p>
-                    <p class="privacy-date"><strong>Ultimo aggiornamento:</strong> 28/03/2025</p>
-                    <div class="privacy-facts" aria-label="Punti chiave dell’informativa">
-                        <span><i class="fa-regular fa-hard-drive" aria-hidden="true"></i> Preferenze nel browser</span>
-                        <span><i class="fa-regular fa-circle-play" aria-hidden="true"></i> Video dopo la tua scelta</span>
-                        <span><i class="fa-regular fa-envelope" aria-hidden="true"></i> Contatto via email</span>
-                    </div>
-                </div>
-
-                <div class="privacy-reading-layout">
-                    <aside class="privacy-sidebar">
-                        <div class="privacy-sidebar-label"><span>GUIDA ALLA LETTURA</span><span aria-hidden="true">↘</span></div>
-                        <nav class="privacy-toc" aria-label="Indice informativa privacy">
-                            <a href="#privacy-introduzione"><span aria-hidden="true">01</span> Introduzione</a>
-                            <a href="#privacy-titolare"><span aria-hidden="true">02</span> Titolare</a>
-                            <a href="#privacy-dati"><span aria-hidden="true">03</span> Dati raccolti</a>
-                            <a href="#privacy-cookie"><span aria-hidden="true">04</span> Cookie</a>
-                            <a href="#privacy-finalita"><span aria-hidden="true">05</span> Finalità</a>
-                            <a href="#privacy-diritti"><span aria-hidden="true">06</span> Diritti</a>
-                            <a href="#privacy-modifiche"><span aria-hidden="true">07</span> Modifiche</a>
-                        </nav>
-                        <a class="privacy-sidebar-contact" href="mailto:gio@giospezia.it?subject=Informazioni%20privacy">Hai una domanda? <span aria-hidden="true">↗</span></a>
-                    </aside>
-
-                <div class="privacy-content">
-                    <article class="privacy-block" id="privacy-introduzione">
-                        <h3><span>1.</span> Introduzione</h3>
-                        <p>Questa informativa descrive il trattamento dei dati personali degli utenti che visitano il sito web GioSpezia.</p>
-                    </article>
-
-                    <article class="privacy-block" id="privacy-titolare">
-                        <h3><span>2.</span> Titolare del Trattamento</h3>
-                        <p><strong>Nome:</strong> Giovanni Spezia</p>
-                        <p><strong>Email:</strong> <a href="mailto:gio@giospezia.it">gio@giospezia.it</a></p>
-                    </article>
-
-                    <article class="privacy-block" id="privacy-dati">
-                        <h3><span>3.</span> Dati Personali Raccolti</h3>
-                        <ul>
-                            <li>Indirizzo IP</li>
-                            <li>Tipo di browser e versione</li>
-                            <li>Pagine visitate e URL di provenienza</li>
-                            <li>Data e ora di accesso</li>
-                        </ul>
-                    </article>
-
-                    <article class="privacy-block" id="privacy-cookie">
-                        <h3><span>4.</span> Cookie e Tecnologie Simili</h3>
-                        <p>La scelta sulle preferenze viene memorizzata in questo browser tramite localStorage. I video YouTube incorporati restano bloccati finché non autorizzi i contenuti di terze parti; quando li attivi, YouTube può trattare dati secondo le proprie informative. Puoi modificare o revocare la scelta dal pulsante Cookie presente nel sito. Al momento non sono attivi strumenti analitici proprietari.</p>
-                    </article>
-
-                    <article class="privacy-block" id="privacy-finalita">
-                        <h3><span>5.</span> Finalità del Trattamento</h3>
-                        <p>I dati sono utilizzati per il funzionamento e la sicurezza del sito. Eventuali dati trattati dai video incorporati dipendono dalla tua scelta e dal servizio YouTube.</p>
-                    </article>
-
-                    <article class="privacy-block" id="privacy-diritti">
-                        <h3><span>6.</span> Diritti dell'Utente</h3>
-                        <p>Puoi richiedere informazioni sui tuoi dati personali contattando: <a href="mailto:gio@giospezia.it">gio@giospezia.it</a></p>
-                    </article>
-
-                    <article class="privacy-block" id="privacy-modifiche">
-                        <h3><span>7.</span> Modifiche alla Privacy Policy</h3>
-                        <p>Questa informativa può essere aggiornata. Ti invitiamo a controllare periodicamente questa pagina.</p>
-                    </article>
-                </div>
-                </div>
-                <div class="privacy-bottom-actions">
-                    <div><span class="utility-eyebrow">LE TUE SCELTE</span><h3>Vuoi gestire i cookie?</h3><p>Puoi modificare le preferenze per i contenuti di terze parti in qualsiasi momento.</p></div>
-                    <button type="button" id="privacy-manage-cookies" aria-haspopup="dialog" aria-controls="cookieBox"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Gestisci le preferenze <span aria-hidden="true">↗</span></button>
-                </div>
-            </div>
-        </main>
+    <div class="foot-end">
+      <small>© <span data-year>2026</span> <span>Giovanni Spezia. Tutti i diritti riservati.</span></small>
+      <a href="mailto:gio@giospezia.it">gio@giospezia.it</a>
+      <a href="../privacy/">Informativa sulla privacy</a>
+      <button type="button" data-cookies>Cookie</button>
     </div>
+    <div class="wordmark" aria-hidden="true"><div class="react"><span>GioSpezia</span></div></div>
+  </footer>
 
-    <!-- Footer -->
-    <footer class="footer site-footer">
-            <div class="footer-shell">
-                <div class="footer-top">
-                    <div class="footer-identity">
-                        <a class="footer-brand" href="../">Gio<span>Spezia.</span></a>
-                        <p class="footer-statement">Progetti, persone e idee in movimento.</p>
-                    </div>
-                    <nav class="footer-col" aria-label="Esplora il sito">
-                        <span class="footer-col-label">ESPLORA</span>
-                        <a href="../">Home</a>
-                        <a href="../social/">Social</a>
-                        <a href="../staffexp/">Staff Experience</a>
-                        <a href="../eventi/">Eventi</a>
-                        <a href="../contact/">Contatti</a>
-                    </nav>
-                    <div class="footer-col">
-                        <span class="footer-col-label">SEGUIMI</span>
-                        <a href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-                        <a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-                        <a href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                        <a href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    </div>
-                </div>
-                <div class="footer-bottom">
-                    <small>© <span data-site-year>2026</span> Giovanni Spezia. Tutti i diritti riservati.</small>
-                    <a href="mailto:gio@giospezia.it">gio@giospezia.it</a>
-                    <a href="../privacy/">Informativa sulla privacy</a>
-                </div>
-            </div>
-        </footer>
-
-    <!-- JavaScript -->
-    <script src="../js/language.js?v=cinema-2"></script>
-    <script src="../js/script.js?v=glass-interaction-2"></script>
-    <script src="../js/utility-polish.js?v=utility-3"></script>
+  <script src="../js/i18n.js?v=7"></script>
+  <script src="../js/site.js?v=7"></script>
 </body>
 </html>

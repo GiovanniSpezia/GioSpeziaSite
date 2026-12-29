@@ -1,244 +1,167 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-root="../">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>document.documentElement.classList.add('js-loading'); setTimeout(() => document.documentElement.classList.remove('js-loading'), 3500);</script>
-    <title>Eventi | GioSpezia</title>
-    <link rel="stylesheet" href="../css/style.css?v=brand-icon-fix-2">
-    <link rel="stylesheet" href="../css/street.css?v=brand-icon-fix-2">
-    <link rel="stylesheet" href="../css/polish.css?v=navbar-glass-2">
-    <link rel="stylesheet" href="../css/staff-events-polish.css?v=staff-events-4">
-    <link rel="stylesheet" href="../css/yellow-glow.css?v=loader-2">
-    <link rel="stylesheet" href="../css/glass-restyle.css?v=5">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Montserrat:wght@600&family=Roboto:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="../img/optimized/street-icon.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      // Segnala al CSS che è in corso il passaggio da una pagina all'altra.
+      const page = document.documentElement.classList;
+      addEventListener('pageswap', (e) => { if (e.viewTransition) page.add('leaving'); });
+      addEventListener('pagereveal', (e) => {
+        page.toggle('leaving', Boolean(e.viewTransition));
+        e.viewTransition?.finished.finally(() => page.remove('leaving'));
+      });
+      // Schermata di caricamento: solo entrando nel sito o ricaricando, mai tra una pagina e l'altra.
+      try {
+        const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        if ((reload || !sessionStorage.getItem('intro')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('loading');
+          setTimeout(() => document.documentElement.classList.remove('loading'), 7000);
+        }
+        sessionStorage.setItem('intro', '1');
+      } catch {}
+    })();
+  </script>
+  <title>Eventi | GioSpezia</title>
+  <meta name="description" content="Gli eventi di GioSpezia: Milan Games Week e Open-Lobby CoralMC su Discord.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://giospezia.it/eventi/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GioSpezia">
+  <meta property="og:title" content="Eventi | GioSpezia">
+  <meta property="og:description" content="Gli eventi di GioSpezia: Milan Games Week e Open-Lobby CoralMC su Discord.">
+  <meta property="og:url" content="https://giospezia.it/eventi/">
+  <meta property="og:image" content="https://giospezia.it/img/logo/anteprima.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/logo/gs-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="../img/logo/gs.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/logo/gs-180.png">
+  <link rel="preload" href="../fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <link rel="stylesheet" href="../css/site.css?v=7">
 </head>
-<body class="dark">
-    <script>try { if (localStorage.getItem('theme') === 'light') document.body.classList.remove('dark'); } catch (_) {}</script>
-    <!-- Fireworks Canvas -->
-    <canvas id="fireworksCanvas"></canvas>
-    
-    <!-- Loader -->
-    <div id="loader-wrapper" class="loader-screen" role="status" aria-live="polite" aria-label="Caricamento del sito">
-        <div class="loader-grid" aria-hidden="true"></div>
-        <div class="loader-content">
-            <div class="loader-eyebrow"><i class="loader-status-dot" aria-hidden="true"></i> GIOSPEZIA · PERSONAL PORTFOLIO</div>
-            <h1 id="loader-text">GIOSPEZIA</h1>
-            <p id="loader-subtitle">Uno spazio per idee, progetti e movimento.</p>
-            <div class="loader-progress" role="progressbar" aria-label="Caricamento del sito" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loader-progress-fill"></span></div>
-            <div class="loader-statusline"><span id="loader-task">CARICAMENTO</span><span id="loader-percent">00%</span></div>
+<body>
+  <div class="load" aria-hidden="true"><div class="load-bg"><span>Progetti, video e movimento.</span><b>0</b></div><svg class="mark" viewBox="3 4 52 32" aria-hidden="true"><path pathLength="1" d="M25 7H14A8 8 0 0 0 6 15V25A8 8 0 0 0 14 33H45.500A6.500 6.500 0 0 0 45.500 20H40.500A6.500 6.500 0 0 1 40.500 7H52"/><path pathLength="1" d="M17 20H26V33"/></svg></div>
+  <a class="skip" href="#main">Vai al contenuto</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><svg class="mark" viewBox="3 4 52 32" aria-hidden="true"><path pathLength="1" d="M25 7H14A8 8 0 0 0 6 15V25A8 8 0 0 0 14 33H45.500A6.500 6.500 0 0 0 45.500 20H40.500A6.500 6.500 0 0 1 40.500 7H52"/><path pathLength="1" d="M17 20H26V33"/></svg><span>GioSpezia</span></a>
+      <nav class="nav" id="menu" aria-label="Menu principale">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../social/">Social</a></li>
+          <li><a href="../staffexp/">Staff Experience</a></li>
+          <li><a href="../eventi/" aria-current="page">Eventi</a></li>
+          <li><a href="../contact/">Contatti</a></li>
+        </ul>
+        <div class="nav-end">
+          <a class="btn" href="mailto:gio@giospezia.it"><i class="i i-envelope" aria-hidden="true"></i> gio@giospezia.it</a>
+          <div class="btns"><a class="round" href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="i i-instagram" aria-hidden="true"></i></a><a class="round" href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="i i-youtube" aria-hidden="true"></i></a><a class="round" href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="i i-linkedin-in" aria-hidden="true"></i></a><a class="round" href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="i i-github" aria-hidden="true"></i></a><div class="lang" role="group" aria-label="Lingua"><button type="button" data-lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" aria-label="English">EN</button></div></div>
         </div>
-        <div class="loader-footnote" aria-hidden="true"><span>GIOSPEZIA.IT</span><span>CREATE · MOVE · REPEAT</span></div>
+      </nav>
+      <div class="tools">
+        <button class="search" type="button" data-palette aria-label="Cerca nel sito"><i class="i i-magnifying-glass" aria-hidden="true"></i><span>Cerca</span><kbd>Ctrl K</kbd></button>
+        <div class="lang" role="group" aria-label="Lingua"><button type="button" data-lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" aria-label="English">EN</button></div>
+        <button class="round" type="button" data-theme-toggle aria-label="Cambia tema"><i class="i i-sun" aria-hidden="true"></i><i class="i i-moon" aria-hidden="true"></i></button>
+        <button class="round burger" type="button" aria-label="Apri il menu" aria-controls="menu" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page wrap split">
+      <div>
+        <h1>Eventi che diventano incontri.</h1>
+        <p class="lead">Dalle fiere ai momenti condivisi su Discord: due esperienze diverse, unite dalla voglia di portare le persone al centro.</p>
+        <div class="btns"><a class="btn" href="#storie">Esplora le storie <i class="i i-arrow-down" aria-hidden="true"></i></a><a class="btn ghost" href="../contact/">Proponi un evento</a></div>
+      </div>
+      <figure class="duo"><img src="../img/eventi/milan-games-week.webp" alt="Pubblico della Milan Games Week" fetchpriority="high"><figcaption>Milan Games Week &amp; Cartoomics</figcaption><img src="../img/eventi/open-lobby-coralmc.webp" alt="Locandina dell'Open-Lobby Palco di CoralMC su Discord"><figcaption>Open-Lobby CoralMC</figcaption></figure>
+    </section>
+    <div class="wrap">
+      <ul class="facts" aria-label="Riepilogo eventi">
+        <li><strong>2</strong><span>storie in evidenza</span></li>
+        <li><strong>1</strong><span>fiera a Milano</span></li>
+        <li><strong>1</strong><span>evento su Discord</span></li>
+      </ul>
     </div>
 
-    <!-- Cookie Banner -->
-    <div id="cookieBox" class="cookie-banner" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" hidden>
-        <button id="closeBanner" class="cookie-close" type="button" aria-label="Chiudi il pannello cookie, potrai riaprirlo più tardi">
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-        <div class="cookie-content">
-            <div class="cookie-kicker"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PRIVACY / PREFERENZE</div>
-            <h3 id="cookieTitle">La tua privacy, sotto il tuo controllo.</h3>
-            <p id="cookieDescription">Scegli quali categorie facoltative autorizzare. Puoi aggiornare la scelta in qualsiasi momento dal pulsante Cookie.</p>
-            <div class="cookie-note">
-                <span><i class="fa-solid fa-lock" aria-hidden="true"></i> Preferenze salvate su questo dispositivo</span>
-                <a href="../privacy/#privacy-cookie">Informativa</a>
-            </div>
-            <div id="cookieChoices" class="cookie-buttons">
-                <button id="rejectCookies" class="cookie-button-secondary" type="button">Solo necessari</button>
-                <button id="customizeCookies" class="cookie-button-tertiary" type="button" aria-expanded="false" aria-controls="cookieManage">Personalizza</button>
-                <button id="acceptCookies" class="cookie-button-primary" type="button">Accetta tutti</button>
-            </div>
-            <div id="cookieManage" class="cookie-manage" hidden>
-                <h4>Gestisci le categorie</h4>
-                <div class="cookie-preference cookie-preference-required">
-                    <span><strong>Cookie necessari</strong><small>Servono al funzionamento delle preferenze.</small></span>
-                    <span class="cookie-always-on">Sempre attivi</span>
-                </div>
-                <label class="cookie-preference" for="marketing">
-                    <span><strong>Contenuti di terze parti</strong><small>Caricano i video YouTube incorporati nel sito.</small></span>
-                    <input type="checkbox" id="marketing">
-                </label>
-                <div class="cookie-manage-actions">
-                    <button id="backCookieChoices" class="cookie-button-secondary" type="button">Indietro</button>
-                    <button id="savePreferences" class="cookie-button-primary" type="button">Salva preferenze</button>
-                </div>
-            </div>
+    <section class="sec wrap" id="storie">
+      <div class="head"><h2>Esplora le esperienze</h2><p>Seleziona un evento per vedere il contesto, i dettagli e il collegamento originale.</p></div>
+      <div class="tabs" role="tablist" aria-label="Seleziona un evento">
+        <button class="tab" type="button" role="tab" id="tab-gw" aria-controls="event-gw" aria-selected="true"><small>Fiera</small><span>Milan Games Week</span></button>
+        <button class="tab" type="button" role="tab" id="tab-coral" aria-controls="event-coral" aria-selected="false"><small>Community</small><span>Open-Lobby CoralMC</span></button>
+      </div>
+      <article class="story" id="event-gw" role="tabpanel" aria-labelledby="tab-gw">
+        <img src="../img/eventi/milan-games-week.webp" alt="L'arena e il pubblico della Milan Games Week" loading="lazy" decoding="async">
+        <div>
+          <span class="muted">22–24 novembre 2024</span>
+          <h3>Milan Games Week &amp; Cartoomics</h3>
+          <p>Ho partecipato allo stand QLASH e KitKat per CoralMC, tra community, gaming e innovazione.</p>
+          <dl><dt>Luogo</dt><dd>Milano</dd><dt>Con</dt><dd>CoralMC · QLASH · KitKat</dd></dl>
+          <a class="btn" href="https://www.milangamesweek.it/" target="_blank" rel="noopener noreferrer">Visita il sito dell'evento <i class="i i-arrow-up-right" aria-hidden="true"></i></a>
         </div>
+      </article>
+      <article class="story" id="event-coral" role="tabpanel" aria-labelledby="tab-coral">
+        <img class="whole" src="../img/eventi/open-lobby-coralmc.webp" alt="Locandina dell'Open-Lobby Palco di CoralMC su Discord" loading="lazy" decoding="async">
+        <div>
+          <span class="muted">15 luglio 2024</span>
+          <h3>Open-Lobby Palco su Discord</h3>
+          <p>Un appuntamento della community CoralMC con Q&amp;A, minigame, Mega BW e attività Survival.</p>
+          <details class="prog"><summary>Scopri il programma <i class="i i-chevron-down" aria-hidden="true"></i></summary><ul><li>Q&amp;A iniziale</li><li>Minigame: Sumo, TNTtag, Evolution, Hide and Seek, Murder Mystery, Spleef</li><li>Mega BW</li><li>Give Survival</li><li>Q&amp;A finale</li></ul></details>
+          <a class="btn" href="https://discord.com/channels/705161910370173033/838157410752397374/1394723785374171226" target="_blank" rel="noopener noreferrer">Apri il post su Discord <i class="i i-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="cta sm sec" id="contact">
+      <div class="wrap">
+        <h2>Facciamo incontrare le persone.</h2>
+        <div>
+          <p>Organizzo e supporto eventi con attenzione a community management, coinvolgimento e comunicazione social.</p>
+          <div class="btns"><a class="btn" href="../contact/">Parliamone <i class="i i-arrow-right" aria-hidden="true"></i></a><button class="btn ghost" type="button" data-copy="gio@giospezia.it">gio@giospezia.it <i class="i i-copy" aria-hidden="true"></i></button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <div class="foot-top">
+      <p class="say">Progetti, persone e idee in movimento.</p>
+      <nav aria-label="Esplora il sito">
+        <h2>Esplora</h2>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../social/">Social</a></li>
+          <li><a href="../staffexp/">Staff Experience</a></li>
+          <li><a href="../eventi/">Eventi</a></li>
+          <li><a href="../contact/">Contatti</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Seguimi</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
     </div>
-    <button id="reopenButton" class="cookie-reopen" type="button" aria-label="Apri le preferenze cookie" hidden>
-        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Cookie</span>
-    </button>
-    
-    <!-- Main Content -->
-    <div id="content">
-        <!-- Header Navigation -->
-        <header class="navbar">
-            <div class="container">
-                <div class="logo">
-                    <a href="../"><img class="brand-icon" src="../img/optimized/icon.png" alt="" width="48" height="48" decoding="async">GioSpezia</a>
-                </div>
-                
-                <nav>
-                    <ul class="nav-links" id="primary-navigation">
-                        <li><a href="../" class="nav-link">Home</a></li>
-                        <li><a href="../social/" class="nav-link">Social</a></li>
-                        <li><a href="../staffexp/" class="nav-link">Staff Experience</a></li>
-                        <li><a href="../eventi/" class="nav-link active">Eventi</a></li>
-                        <li><a href="../contact/" class="nav-link">Contatti</a></li>
-                        <!-- Mobile Theme Toggle -->
-                        <li class="mobile-theme-toggle">
-                            <button class="theme-toggle" aria-label="Cambia tema" aria-pressed="false">
-                                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="5"/>
-                                    <line x1="12" y1="1" x2="12" y2="3"/>
-                                    <line x1="12" y1="21" x2="12" y2="23"/>
-                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                                    <line x1="1" y1="12" x2="3" y2="12"/>
-                                    <line x1="21" y1="12" x2="23" y2="12"/>
-                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                                </svg>
-                                <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                                </svg>
-                            </button>
-                        </li>
-                    </ul>
-                </nav>
-                
-                <!-- Hamburger Menu -->
-                <button class="hamburger" type="button" aria-label="Apri il menu" aria-controls="primary-navigation" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                
-                <!-- Desktop Theme Toggle -->
-                <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema" aria-pressed="false">
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"/>
-                        <line x1="12" y1="1" x2="12" y2="3"/>
-                        <line x1="12" y1="21" x2="12" y2="23"/>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                        <line x1="1" y1="12" x2="3" y2="12"/>
-                        <line x1="21" y1="12" x2="23" y2="12"/>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                    </svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                </button>
-            </div>
-        </header>
-
-        <section id="events" class="events-section">
-            <div class="container">
-                <div class="events-hero-panel">
-                    <div class="events-hero-copy">
-                        <div class="events-badge"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Event Portfolio</span></div>
-                        <span class="events-edition">DAL VIVO / ONLINE / COMMUNITY</span>
-                        <h1>Eventi che diventano incontri<span>.</span></h1>
-                        <p>Dalle fiere ai momenti condivisi su Discord: due esperienze diverse, unite dalla voglia di portare le persone al centro.</p>
-                        <div class="events-hero-actions">
-                            <a href="#eventList" class="event-btn event-btn-outline">Esplora le storie <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                            <a href="../contact/" class="event-btn">Proponi un evento <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                    <figure class="events-hero-media">
-                        <img src="../img/optimized/GW.webp" alt="Pubblico della Milan Games Week" width="620" height="340" decoding="async">
-                        <figcaption><span>01 / 02</span> MILAN GAMES WEEK & CARTOOMICS</figcaption>
-                    </figure>
-                </div>
-
-                <div class="events-kpis" aria-label="Riepilogo eventi">
-                    <div class="events-kpi-card"><strong>02</strong><span>storie in evidenza</span></div>
-                    <div class="events-kpi-card"><strong>01</strong><span>fiera a Milano</span></div>
-                    <div class="events-kpi-card"><strong>01</strong><span>evento su Discord</span></div>
-                </div>
-
-                <div class="events-story-heading" id="eventList">
-                    <div><span class="events-edition">STORIE / 01—02</span><h2>Esplora le esperienze</h2></div>
-                    <p>Seleziona un evento per vedere il contesto, i dettagli e il collegamento originale.</p>
-                </div>
-                <nav class="events-selector" aria-label="Seleziona un evento">
-                    <a href="#event-gw" id="event-tab-gw" class="event-selector is-active" data-event-tab aria-controls="event-gw"><span class="event-selector-index">01 / FIERA</span><strong>Milan Games Week</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    <a href="#event-coral" id="event-tab-coral" class="event-selector" data-event-tab aria-controls="event-coral"><span class="event-selector-index">02 / COMMUNITY</span><strong>Open-Lobby CoralMC</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                </nav>
-                <div class="events-story-stage">
-                    <article class="event-story" id="event-gw" aria-labelledby="event-tab-gw">
-                        <div class="event-story-media"><img src="../img/optimized/GW.webp" alt="L'arena e il pubblico della Milan Games Week" width="620" height="340" loading="lazy" decoding="async"><span>Milano / 2024</span></div>
-                        <div class="event-story-content">
-                            <span class="events-edition">FIERA / 22—24 NOVEMBRE 2024</span>
-                            <h3 id="event-gw-title">Milan Games Week & Cartoomics</h3>
-                            <p>Ho partecipato allo stand QLASH e KitKat per CoralMC, tra community, gaming e innovazione.</p>
-                            <dl class="event-story-facts"><div><dt>Luogo</dt><dd>Milano</dd></div><div><dt>Con</dt><dd>CoralMC · QLASH · KitKat</dd></div></dl>
-                            <a href="https://www.milangamesweek.it/" class="event-story-link" target="_blank" rel="noopener noreferrer">Visita il sito dell'evento <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                        </div>
-                    </article>
-                    <article class="event-story" id="event-coral" aria-labelledby="event-tab-coral">
-                        <div class="event-story-media"><img src="../img/optimized/eventocoral.webp" alt="Locandina dell'Open-Lobby Palco di CoralMC su Discord" width="2844" height="1204" loading="lazy" decoding="async"><span>Discord / 2024</span></div>
-                        <div class="event-story-content">
-                            <span class="events-edition">COMMUNITY / 15 LUGLIO 2024</span>
-                            <h3 id="event-coral-title">Open-Lobby Palco su Discord</h3>
-                            <p>Un appuntamento della community CoralMC con Q&A, minigame, Mega BW e attività Survival.</p>
-                            <details class="event-program"><summary>Scopri il programma <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><ul><li>Q&A iniziale</li><li>Minigame: Sumo, TNTtag, Evolution, Hide and Seek, Murder Mystery, Spleef</li><li>Mega BW</li><li>Give Survival</li><li>Q&A finale</li></ul></details>
-                            <a href="https://discord.com/channels/705161910370173033/838157410752397374/1394723785374171226" class="event-story-link" target="_blank" rel="noopener noreferrer">Apri il post su Discord <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                        </div>
-                    </article>
-                </div>
-
-                <aside class="events-bottom-note">
-                    <div><span class="events-edition">NEXT / COLLABORAZIONI</span><h2>Facciamo incontrare le persone.</h2><p>Organizzo e supporto eventi con attenzione a community management, coinvolgimento e comunicazione social.</p></div>
-                    <a href="../contact/" class="event-btn">Parliamone <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                </aside>
-            </div>
-        </section>
+    <div class="foot-end">
+      <small>© <span data-year>2026</span> <span>Giovanni Spezia. Tutti i diritti riservati.</span></small>
+      <a href="mailto:gio@giospezia.it">gio@giospezia.it</a>
+      <a href="../privacy/">Informativa sulla privacy</a>
+      <button type="button" data-cookies>Cookie</button>
     </div>
+    <div class="wordmark" aria-hidden="true"><div class="react"><span>GioSpezia</span></div></div>
+  </footer>
 
-    <!-- Footer -->
-    <footer class="footer site-footer">
-            <div class="footer-shell">
-                <div class="footer-top">
-                    <div class="footer-identity">
-                        <a class="footer-brand" href="../">Gio<span>Spezia.</span></a>
-                        <p class="footer-statement">Progetti, persone e idee in movimento.</p>
-                    </div>
-                    <nav class="footer-col" aria-label="Esplora il sito">
-                        <span class="footer-col-label">ESPLORA</span>
-                        <a href="../">Home</a>
-                        <a href="../social/">Social</a>
-                        <a href="../staffexp/">Staff Experience</a>
-                        <a href="../eventi/">Eventi</a>
-                        <a href="../contact/">Contatti</a>
-                    </nav>
-                    <div class="footer-col">
-                        <span class="footer-col-label">SEGUIMI</span>
-                        <a href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-                        <a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-                        <a href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                        <a href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    </div>
-                </div>
-                <div class="footer-bottom">
-                    <small>© <span data-site-year>2026</span> Giovanni Spezia. Tutti i diritti riservati.</small>
-                    <a href="mailto:gio@giospezia.it">gio@giospezia.it</a>
-                    <a href="../privacy/">Informativa sulla privacy</a>
-                </div>
-            </div>
-        </footer>
-
-    <!-- JavaScript -->
-    <script src="../js/language.js?v=cinema-2"></script>
-    <script src="../js/script.js?v=glass-interaction-2"></script>
-    <script src="../js/staff-events-polish.js?v=staff-events-2"></script>
+  <script src="../js/i18n.js?v=7"></script>
+  <script src="../js/site.js?v=7"></script>
 </body>
 </html>

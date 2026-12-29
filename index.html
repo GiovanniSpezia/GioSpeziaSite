@@ -1,836 +1,439 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-root="">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>document.documentElement.classList.add('js-loading'); setTimeout(() => document.documentElement.classList.remove('js-loading'), 3500);</script>
-    <title>GioSpezia — Progetti, video e movimento</title>
-    <meta name="description" content="Il mondo di GioSpezia: progetti, tecnologia, video, community e calisthenics.">
-    <link rel="stylesheet" href="css/style.css?v=about-unified-5">
-    <link rel="stylesheet" href="css/street.css?v=brand-icon-fix-2">
-    <link rel="stylesheet" href="css/polish.css?v=navbar-glass-2">
-    <link rel="stylesheet" href="css/founder-showcase.css?v=2">
-    <link rel="stylesheet" href="css/yellow-glow.css?v=loader-2">
-    <link rel="stylesheet" href="css/identity-scroll.css?v=1">
-  <link rel="stylesheet" href="css/glass-restyle.css?v=5">
-    <link rel="stylesheet" href="css/about-showcase.css?v=5">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Montserrat:wght@600&family=Roboto:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="img/optimized/street-icon.png" type="image/png">
-</head>
-<body class="dark">
-    <script>try { if (localStorage.getItem('theme') === 'light') document.body.classList.remove('dark'); } catch (_) {}</script>
-    <canvas id="fireworksCanvas"></canvas>
-    
-    <!-- Loader -->
-    <div id="loader-wrapper" class="loader-screen" role="status" aria-live="polite" aria-label="Caricamento del sito">
-        <div class="loader-grid" aria-hidden="true"></div>
-        <div class="loader-content">
-            <div class="loader-eyebrow"><i class="loader-status-dot" aria-hidden="true"></i> GIOSPEZIA · PERSONAL PORTFOLIO</div>
-            <h1 id="loader-text">GIOSPEZIA</h1>
-            <p id="loader-subtitle">Uno spazio per idee, progetti e movimento.</p>
-            <div class="loader-progress" role="progressbar" aria-label="Caricamento del sito" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loader-progress-fill"></span></div>
-            <div class="loader-statusline"><span id="loader-task">CARICAMENTO</span><span id="loader-percent">00%</span></div>
-        </div>
-        <div class="loader-footnote" aria-hidden="true"><span>GIOSPEZIA.IT</span><span>CREATE · MOVE · REPEAT</span></div>
-    </div>
-
-    <!-- Cookie Banner -->
-    <div id="cookieBox" class="cookie-banner" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" hidden>
-        <button id="closeBanner" class="cookie-close" type="button" aria-label="Chiudi il pannello cookie, potrai riaprirlo più tardi">
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-        <div class="cookie-content">
-            <div class="cookie-kicker"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PRIVACY / PREFERENZE</div>
-            <h3 id="cookieTitle">La tua privacy, sotto il tuo controllo.</h3>
-            <p id="cookieDescription">Scegli quali categorie facoltative autorizzare. Puoi aggiornare la scelta in qualsiasi momento dal pulsante Cookie.</p>
-            <div class="cookie-note">
-                <span><i class="fa-solid fa-lock" aria-hidden="true"></i> Preferenze salvate su questo dispositivo</span>
-                <a href="privacy/#privacy-cookie">Informativa</a>
-            </div>
-            <div id="cookieChoices" class="cookie-buttons">
-                <button id="rejectCookies" class="cookie-button-secondary" type="button">Solo necessari</button>
-                <button id="customizeCookies" class="cookie-button-tertiary" type="button" aria-expanded="false" aria-controls="cookieManage">Personalizza</button>
-                <button id="acceptCookies" class="cookie-button-primary" type="button">Accetta tutti</button>
-            </div>
-            <div id="cookieManage" class="cookie-manage" hidden>
-                <h4>Gestisci le categorie</h4>
-                <div class="cookie-preference cookie-preference-required">
-                    <span><strong>Cookie necessari</strong><small>Servono al funzionamento delle preferenze.</small></span>
-                    <span class="cookie-always-on">Sempre attivi</span>
-                </div>
-                <label class="cookie-preference" for="marketing">
-                    <span><strong>Contenuti di terze parti</strong><small>Caricano i video YouTube incorporati nel sito.</small></span>
-                    <input type="checkbox" id="marketing">
-                </label>
-                <div class="cookie-manage-actions">
-                    <button id="backCookieChoices" class="cookie-button-secondary" type="button">Indietro</button>
-                    <button id="savePreferences" class="cookie-button-primary" type="button">Salva preferenze</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <button id="reopenButton" class="cookie-reopen" type="button" aria-label="Apri le preferenze cookie" hidden>
-        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Cookie</span>
-    </button>  
-
-    <!-- Contenuto principale -->
-    <div id="content">
-        <!-- Header/Navbar -->
-        <header class="navbar">
-            <div class="container">
-                <div class="logo">
-                    <a href="https://giospezia.it"><img class="brand-icon" src="img/optimized/icon.png" alt="" width="48" height="48" decoding="async">GioSpezia</a>
-                </div>
-                <nav>
-                    <ul class="nav-links" id="primary-navigation">
-                        <li><a href="./" class="nav-link active">Home</a></li>
-                        <li><a href="social/" class="nav-link">Social</a></li>
-                        <li><a href="staffexp/" class="nav-link">Staff Experience</a></li>
-                        <li><a href="eventi/" class="nav-link">Eventi</a></li>
-                        <li><a href="contact/" class="nav-link">Contatti</a></li>
-                        <li class="mobile-theme-toggle">
-                            <button class="theme-toggle" aria-label="Cambia tema" aria-pressed="false">
-                                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="5"/>
-                                    <line x1="12" y1="1" x2="12" y2="3"/>
-                                    <line x1="12" y1="21" x2="12" y2="23"/>
-                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                                    <line x1="1" y1="12" x2="3" y2="12"/>
-                                    <line x1="21" y1="12" x2="23" y2="12"/>
-                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                                </svg>
-                                <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                                </svg>
-                            </button>
-                        </li>
-                    </ul>
-                </nav>
-                <button class="hamburger" type="button" aria-label="Apri il menu" aria-controls="primary-navigation" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema" aria-pressed="false">
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"/>
-                        <line x1="12" y1="1" x2="12" y2="3"/>
-                        <line x1="12" y1="21" x2="12" y2="23"/>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                        <line x1="1" y1="12" x2="3" y2="12"/>
-                        <line x1="21" y1="12" x2="23" y2="12"/>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                    </svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                </button>
-            </div>
-        </header>
-
-        <!-- Presentazione narrativa che accompagna la discesa verso il profilo. -->
-        <section class="identity-scroll" id="identity-intro" aria-label="Presentazione di Giovanni Spezia">
-            <div class="identity-stage">
-                <div class="identity-street-mark" aria-hidden="true">GS / 01</div>
-                <div class="identity-meta" aria-hidden="true">
-                    <span>GIOSPEZIA / 01</span>
-                    <span>GIOVANNI SPEZIA &mdash; PORTFOLIO</span>
-                </div>
-                <div class="identity-core">
-                    <p class="identity-kicker"><i></i> PROGETTI &middot; VIDEO &middot; MOVIMENTO</p>
-                    <h1 class="identity-name" aria-label="Giovanni Spezia">
-                        <span class="identity-name-line identity-first">GIOVANNI</span>
-                        <span class="identity-name-line identity-last">SPEZIA</span>
-                    </h1>
-                    <div class="identity-signature"><span></span><p>Creo. Mi metto alla prova. Racconto.</p><span></span></div>
-                </div>
-                <div class="identity-story" aria-hidden="true">
-                    <div class="identity-beat">
-                        <span class="identity-beat-index">01 / 03</span>
-                        <p class="identity-beat-title">Creo<span>.</span></p>
-                        <p class="identity-beat-caption">Progetti che prendono forma.</p>
-                    </div>
-                    <div class="identity-beat">
-                        <span class="identity-beat-index">02 / 03</span>
-                        <p class="identity-beat-title">Mi metto alla prova<span>.</span></p>
-                        <p class="identity-beat-caption">Studio, sperimento, ricomincio.</p>
-                    </div>
-                    <div class="identity-beat">
-                        <span class="identity-beat-index">03 / 03</span>
-                        <p class="identity-beat-title">Racconto<span>.</span></p>
-                        <p class="identity-beat-caption">Quello che faccio, quello che imparo.</p>
-                    </div>
-                </div>
-                <div class="identity-step" aria-hidden="true"><span data-identity-step>00 / 03</span><span>GIOSPEZIA</span></div>
-                <div class="identity-scroll-cue" aria-hidden="true">
-                    <span>SCORRI PER ESPLORARE</span>
-                    <i><b></b></i>
-                </div>
-                <div class="identity-progress" aria-hidden="true"><span></span></div>
-                <div class="identity-coordinate" aria-hidden="true">GIOSPEZIA.IT&nbsp; // &nbsp;ONLINE</div>
-            </div>
-        </section>
-
-        <!-- Sezione About Me -->
-        <section id="about" class="about-section" aria-labelledby="about-title">
-            <div class="container">
-                <p class="about-section-eyebrow">PROFILO PERSONALE <span></span> 01</p>
-                <h2 id="about-title">Chi sono?</h2>
-                <div class="about-content" data-about-scene>
-                    <div class="about-image" data-about-portrait>
-                        <div class="about-photo-card">
-                            <div class="about-photo-top"><span>PROFILE / 01</span><span class="about-online"><i></i> IN FORMAZIONE</span></div>
-                            <div class="about-photo-visual">
-                                <img src="img/optimized/avatar2.jpg" alt="Giovanni Spezia, in un ritratto" width="960" height="1280" loading="lazy" decoding="async">
-                            </div>
-                            <div class="about-photo-caption">
-                                <span class="about-photo-mark">GS</span>
-                                <span><strong>Giovanni Spezia</strong><small>Cybersecurity · Ethical Hacking</small></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="about-story" aria-label="Il mio profilo">
-                        <article class="about-text about-chapter" id="about-chapter-01">
-                            <div class="about-kicker"><span>01 / PROFILO</span><i></i> Piacere di conoscerti</div>
-                            <h3>Curioso per natura.<br><span>Attento alla sicurezza.</span></h3>
-                            <p>Ciao! Sono <span class="animated-text">Giovanni Spezia</span>, ho <span id="eta"></span> anni e le mie passioni principali sono la cybersecurity e il calisthenics.</p>
-                            <p>Mi sto specializzando in <span class="highlight">cybersecurity ed ethical hacking</span>: mi piace mettermi alla prova, capire come funzionano i sistemi e imparare a proteggerli.</p>
-                            <div class="about-tags"><span>Cybersecurity</span><span>Calisthenics</span><span>Crescita personale</span></div>
-                            <div class="about-directions" aria-label="Esplora il mio percorso">
-                                <a href="#percorso"><span>01</span><strong>Sicurezza delle reti</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                                <a href="#founder"><span>02</span><strong>MythicMaster</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                                <a href="social/"><span>03</span><strong>Video e community</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="competenze" class="skills-section" aria-labelledby="skills-title">
-            <div class="container">
-                <div class="section-kicker"><span>COMPETENZE / 01</span><i></i> Il mio laboratorio digitale</div>
-                <div class="skills-heading">
-                    <h2 id="skills-title">Il mio stack<span>.</span></h2>
-                    <p>Studio sicurezza delle reti e sviluppo software. Questi sono i linguaggi e gli strumenti che uso nei progetti e continuo ad approfondire.</p>
-                </div>
-
-                <div class="skills-main">
-                    <div class="skills-language-panel">
-                        <div class="skills-panel-heading"><div><span>01 / CODICE</span><h3>Linguaggi e web</h3></div><small>SELEZIONA UN SIMBOLO ↗</small></div>
-                        <div class="skills-language-grid" aria-label="Linguaggi e tecnologie web">
-                            <button class="skill-tile is-active" type="button" aria-pressed="true" data-skill><span class="skill-glyph java"><i class="fa-brands fa-java" aria-hidden="true"></i></span><strong>Java</strong><span class="skill-description" hidden>Progetti e plugin per Minecraft, dalla logica alle funzionalità su misura.</span></button>
-                            <button class="skill-tile" type="button" aria-pressed="false" data-skill><span class="skill-glyph python"><i class="fa-brands fa-python" aria-hidden="true"></i></span><strong>Python</strong><span class="skill-description" hidden>Script, automazioni e piccoli strumenti per sperimentare nuove idee.</span></button>
-                            <button class="skill-tile" type="button" aria-pressed="false" data-skill><span class="skill-glyph c"><span aria-hidden="true">C</span></span><strong>C</strong><span class="skill-description" hidden>Basi della programmazione, algoritmi e gestione dei dati.</span></button>
-                            <button class="skill-tile" type="button" aria-pressed="false" data-skill><span class="skill-glyph cpp"><span aria-hidden="true">C++</span></span><strong>C++</strong><span class="skill-description" hidden>Strutture dati e programmazione orientata agli oggetti.</span></button>
-                            <button class="skill-tile" type="button" aria-pressed="false" data-skill><span class="skill-glyph javascript"><i class="fa-brands fa-js" aria-hidden="true"></i></span><strong>JavaScript</strong><span class="skill-description" hidden>Interazioni e funzionalità che rendono vive le interfacce web.</span></button>
-                            <button class="skill-tile" type="button" aria-pressed="false" data-skill><span class="skill-glyph html"><i class="fa-brands fa-html5" aria-hidden="true"></i></span><strong>HTML</strong><span class="skill-description" hidden>Struttura delle pagine web, contenuti chiari e markup semantico.</span></button>
-                            <button class="skill-tile" type="button" aria-pressed="false" data-skill><span class="skill-glyph css"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i></span><strong>CSS</strong><span class="skill-description" hidden>Layout responsivi, dettagli visivi e animazioni delle interfacce.</span></button>
-                            <button class="skill-tile" type="button" aria-pressed="false" data-skill><span class="skill-glyph php"><i class="fa-brands fa-php" aria-hidden="true"></i></span><strong>PHP</strong><span class="skill-description" hidden>Logica lato server e sviluppo di applicazioni web.</span></button>
-                            <button class="skill-tile" type="button" aria-pressed="false" data-skill><span class="skill-glyph sql"><i class="fa-solid fa-database" aria-hidden="true"></i></span><strong>SQL</strong><span class="skill-description" hidden>Query e organizzazione dei dati nei database relazionali.</span></button>
-                        </div>
-                    </div>
-
-                    <aside class="skills-feature" aria-label="Tecnologia selezionata">
-                        <div class="skills-feature-top"><span>IN PRIMO PIANO</span><span data-skill-count>01 / 09</span></div>
-                        <div class="skills-feature-icon" data-skill-icon aria-hidden="true"><span class="skill-glyph java"><i class="fa-brands fa-java"></i></span></div>
-                        <div class="skills-feature-copy" aria-live="polite"><span>TECNOLOGIA SELEZIONATA</span><h3 data-skill-name>Java</h3><p data-skill-description>Progetti e plugin per Minecraft, dalla logica alle funzionalità su misura.</p></div>
-                        <a href="#projects" class="skills-feature-link">Esplora i progetti <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </aside>
-                </div>
-
-                <div class="skills-extended">
-                    <div class="skills-group"><div class="skills-group-heading"><span>02 / ECOSISTEMA</span><h3>Librerie e runtime</h3></div><div class="skills-chip-grid">
-                        <div class="skills-chip"><i class="fa-brands fa-node-js" aria-hidden="true"></i><span>Node.js</span></div>
-                        <div class="skills-chip"><i class="fa-brands fa-react" aria-hidden="true"></i><span>React</span></div>
-                        <div class="skills-chip"><i class="fa-brands fa-discord" aria-hidden="true"></i><span>discord.js</span></div>
-                    </div></div>
-                    <div class="skills-group"><div class="skills-group-heading"><span>03 / WORKFLOW</span><h3>Strumenti e piattaforme</h3></div><div class="skills-chip-grid skills-tools">
-                        <div class="skills-chip"><i class="fa-brands fa-git-alt" aria-hidden="true"></i><span>Git</span></div>
-                        <div class="skills-chip"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></div>
-                        <div class="skills-chip"><i class="fa-brands fa-linux" aria-hidden="true"></i><span>Linux</span></div>
-                        <div class="skills-chip"><i class="fa-brands fa-windows" aria-hidden="true"></i><span>Windows</span></div>
-                        <div class="skills-chip"><i class="fa-brands fa-apple" aria-hidden="true"></i><span>macOS</span></div>
-                        <div class="skills-chip"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span>MongoDB</span></div>
-                        <div class="skills-chip"><i class="fa-solid fa-database" aria-hidden="true"></i><span>MySQL</span></div>
-                        <div class="skills-chip"><i class="fa-solid fa-code" aria-hidden="true"></i><span>VS Code</span></div>
-                        <div class="skills-chip"><i class="fa-solid fa-terminal" aria-hidden="true"></i><span>IntelliJ</span></div>
-                        <div class="skills-chip"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Eclipse</span></div>
-                    </div></div>
-                </div>
-                <div class="skills-focus"><span>FOCUS ATTUALE</span><div><b>Cybersecurity</b><b>Sicurezza delle reti</b><b>Sviluppo software</b><b>Progetti personali</b></div></div>
-            </div>
-        </section>
-
-        <section id="percorso" class="education-screen">
-            <div class="container">
-                <div class="section-kicker"><span>02 / IL MIO PERCORSO</span><i></i> Formazione ed esperienze</div>
-                <div class="education-layout">
-                    <div class="education-aside">
-                        <div class="education-heading">
-                            <div>
-                                <h2>Dalle basi tecniche<br><span>alla cybersecurity.</span></h2>
-                            </div>
-                            <p>Studio e formazione sul campo hanno costruito le basi del mio percorso. Oggi continuo a specializzarmi nella sicurezza delle reti.</p>
-                        </div>
-                        <div class="education-current"><span>ORA</span><strong>Università degli Studi di Milano</strong><small>Sicurezza delle Reti Informatiche</small></div>
-                        <div class="education-progress" aria-hidden="true"><span></span></div>
-                    </div>
-                    <ol class="education-timeline" aria-label="Percorso di formazione ed esperienze">
-                    <li class="education-item">
-                        <div class="education-marker" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
-                        <article class="education-card">
-                            <div class="education-card-top"><span class="education-index">01</span><span class="education-type">ISTRUZIONE</span></div>
-                            <div class="education-orgline"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i><h3>Istituto Tecnico Informatico</h3></div>
-                            <p>Le basi informatiche e tecniche da cui è iniziato il mio percorso.</p>
-                            <span class="education-status"><i></i> FORMAZIONE TECNICA</span>
-                        </article>
-                    </li>
-                    <li class="education-item">
-                        <div class="education-marker" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
-                        <article class="education-card">
-                            <div class="education-card-top"><span class="education-index">02</span><span class="education-type">ESPERIENZA PCTO</span></div>
-                            <div class="education-orgline"><i class="fa-solid fa-building" aria-hidden="true"></i><h3>Capgemini</h3></div>
-                            <p>Un’esperienza formativa in un contesto aziendale internazionale.</p>
-                            <span class="education-status"><i></i> PERCORSO FORMATIVO</span>
-                        </article>
-                    </li>
-                    <li class="education-item">
-                        <div class="education-marker" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
-                        <article class="education-card">
-                            <div class="education-card-top"><span class="education-index">03</span><span class="education-type">ESPERIENZA PCTO</span></div>
-                            <div class="education-orgline"><i class="fa-solid fa-industry" aria-hidden="true"></i><h3>De Nora</h3></div>
-                            <p>Un’altra tappa di orientamento e crescita attraverso il PCTO.</p>
-                            <span class="education-status"><i></i> PERCORSO FORMATIVO</span>
-                        </article>
-                    </li>
-                    <li class="education-item is-current">
-                        <div class="education-marker" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
-                        <article class="education-card">
-                            <div class="education-card-top"><span class="education-index">04</span><span class="education-type">UNIVERSITÀ</span></div>
-                            <div class="education-orgline"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><h3>Università degli Studi di Milano</h3></div>
-                            <p><strong>Sicurezza delle Reti Informatiche</strong><br>Corso attualmente in corso per approfondire reti e sicurezza.</p>
-                            <span class="education-status"><i></i> IN CORSO</span>
-                        </article>
-                    </li>
-                    </ol>
-                </div>
-                <div class="education-footnote"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i><span>FORMAZIONE CONTINUA</span><span>IL PERCORSO È IN EVOLUZIONE</span></div>
-            </div>
-        </section>
-
-        <!-- Sezione Servizi -->
-        <section id="services" class="services-section">
-            <div class="container">
-                <div class="services-intro">
-                    <div><span class="section-kicker">03 / COSA FACCIO</span><h2>Competenze che prendono forma<span>.</span></h2></div>
-                    <p>Dal codice ai contenuti: scelgo strumenti e linguaggi diversi per dare forma a idee concrete.</p>
-                </div>
-                <div class="services-grid">
-                    <div class="service-card">
-                        <span class="service-count">01 / 05</span>
-                        <i class="fas fa-globe service-icon" aria-hidden="true"></i>
-                        <h3>Siti web</h3>
-                        <p>Realizzo siti web su misura, curando struttura, interfaccia e usabilità, con integrazioni e database quando servono.</p>
-                        <a href="contact/" class="btn-fancy">Contattami</a>
-                    </div>
-
-                    <div class="service-card">
-                        <span class="service-count">02 / 05</span>
-                        <i class="fa-solid fa-laptop-code service-icon" aria-hidden="true"></i>
-                        <h3>Programmi e applicazioni</h3>
-                        <p>Sviluppo programmi e applicazioni su misura, trasformando un’esigenza concreta in uno strumento semplice da usare.</p>
-                        <a href="contact/" class="btn-fancy">Parliamone</a>
-                    </div>
-
-                    <div class="service-card">
-                        <span class="service-count">03 / 05</span>
-                        <i class="fa-solid fa-cubes service-icon" aria-hidden="true"></i>
-                        <h3>Plugin custom per Minecraft</h3>
-                        <p>Creo plugin personalizzati per server Minecraft: meccaniche, strumenti e funzioni pensate per ogni progetto.</p>
-                        <a href="contact/" class="btn-fancy">Richiedi un plugin</a>
-                    </div>
-
-                    <div class="service-card">
-                        <span class="service-count">04 / 05</span>
-                        <i class="fab fa-instagram service-icon" aria-hidden="true"></i>
-                        <h3>Social Media Manager</h3>
-                        <p>Gestione e ottimizzazione di profili social, con particolare attenzione a Instagram e altre piattaforme.</p>
-                        <a href="contact/" class="btn-fancy">Contattami</a>
-                    </div>
-
-                    <div class="service-card">
-                        <span class="service-count">05 / 05</span>
-                        <i class="fas fa-video service-icon" aria-hidden="true"></i>
-                        <h3>Video Editing</h3>
-                        <p>Editing di video per YouTube o anche per altre piattaforme. Posso anche realizzare video brevi.</p>
-                        <a href="contact/" class="btn-fancy">Contattami</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sezione Founder -->
-        <section id="founder" class="founder-section">
-            <div class="container">
-                <div class="founder-header fade-in"><div><span class="section-kicker">04 / PROGETTO IN EVIDENZA</span><h2><span class="gradient-text">MythicMaster</span> / Founder</h2></div><p>Un progetto in cui sviluppo e community crescono insieme.</p></div>
-                <div class="founder-card fade-in">
-                    <a class="founder-image" href="https://www.mythicmaster.it/" target="_blank" rel="noopener noreferrer" aria-label="Apri il sito di MythicMaster in una nuova scheda">
-                        <img src="img/optimized/mythicmasterbanner.webp" alt="MythicMaster, community di Dungeons & Dragons" width="1536" height="1024" loading="lazy" decoding="async">
-                        <span class="founder-image-mark" aria-hidden="true">GS / MM</span>
-                        <span class="founder-image-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i> Scopri il progetto</span>
-                    </a>
-                    <div class="founder-info">
-                        <div class="founder-roles" aria-label="Ruoli in MythicMaster">
-                            <span>OWNER</span><span>SENIOR DEVELOPER</span><span>PRINCIPALE SVILUPPATORE</span>
-                        </div>
-                        <p>Sono Owner e Senior Developer di <span class="highlight">MythicMaster</span>, oltre a esserne il principale sviluppatore. Seguo lo sviluppo tecnico del progetto e contribuisco alla crescita della community dedicata a <em>Dungeons &amp; Dragons</em>.</p>
-                        <a href="https://www.mythicmaster.it/" target="_blank" rel="noopener noreferrer" class="founder-btn">Visita MythicMaster <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sezione Projects -->
-        <section id="projects" class="projects-section">
-            <div class="container">
-                <div class="projects-heading"><div><span class="section-kicker">05 / PORTFOLIO</span><h2 id="projects-title">Progetti e contenuti<span>.</span></h2></div><p>Una selezione di ciò che ho costruito, creato e condiviso.</p></div>
-                <div class="portfolio-toolbar" role="group" aria-label="Filtra i progetti">
-                    <button class="portfolio-filter is-active" type="button" data-filter="all" aria-pressed="true">Tutti</button>
-                    <button class="portfolio-filter" type="button" data-filter="sites" aria-pressed="false">Siti web</button>
-                    <button class="portfolio-filter" type="button" data-filter="plugins" aria-pressed="false">Plugin</button>
-                    <button class="portfolio-filter" type="button" data-filter="apps" aria-pressed="false">Applicazioni</button>
-                    <button class="portfolio-filter" type="button" data-filter="video" aria-pressed="false">Video</button>
-                    <span class="portfolio-count" aria-live="polite"></span>
-                </div>
-                <div class="projects-grid portfolio-grid" id="project-list">
-                    <div class="project-card" data-category="sites" data-featured-order="1">
-                        <img src="img/optimized/mythicmasterbanner.webp" alt="MythicMaster" width="1536" height="1024" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Siti web</span>
-                            <h3>MythicMaster</h3>
-                            <p>Una Community di Dungeons & Dragons</p>
-                            <a href="https://www.mythicmaster.it/" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="plugins" data-featured-order="4">
-                        <img src="img/optimized/SpicyQoL.webp" alt="SpicyQoL" width="1536" height="1024" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Plugin</span>
-                            <h3>SpicyQoL</h3>
-                            <p>Un moderno e ottimizzato Quality of Life plugin per il proprio Server Minecraft.</p>
-                            <a href="https://github.com/GiovanniSpezia/SpicyQoL" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                            <a href="https://hangar.papermc.io/spicy/SpicyQoL" class="btn-secondary" target="_blank" rel="noopener noreferrer">Download</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="plugins">
-                        <img src="img/optimized/BoomCraft.webp" alt="BoomCraft, plugin Minecraft" width="1536" height="1024" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Plugin</span>
-                            <h3>BoomCraft</h3>
-                            <p>Un plugin per le esplosioni moderno, potente e ottimizzato per i server di Minecraft.</p>
-                            <a href="https://github.com/GiovanniSpezia/BoomCraft" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                            <a href="File/BoomCraft.jar" class="btn-secondary" target="_blank" rel="noopener noreferrer">Download</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="sites" data-featured-order="5">
-                        <img class="crearredo-image" src="img/optimized/crearredo.png" alt="Crearredo s.r.l., consulenze immobiliari" width="1600" height="801" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Siti web</span>
-                            <h3>Crearredo</h3>
-                            <p>Agenzia Immobiliare</p>
-                            <a href="https://www.crearredo.net/" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="sites">
-                        <img src="img/cps-test-banner.svg" alt="ClickPace — CPS test" width="1776" height="1000" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Siti web</span>
-                            <h3>CPS Test</h3>
-                            <p>Test CPS minimale in nero e arancione: record per durata, grafico dei click, tema chiaro e scuro. Solo HTML, CSS e JavaScript.</p>
-                            <a href="https://cpstest.giospezia.it" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="sites">
-                        <img src="img/inkpace-banner.svg" alt="Inkpace, practise typing calmly" width="1776" height="1000" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Siti web</span>
-                            <h3>Inkpace</h3>
-                            <p>Inkpace is a personal project by Giovanni Spezia, built with plain HTML, CSS and JavaScript. The idea is simple: no accounts, no ads, just you and the words.</p>
-                            <a href="https://inkpace.giospezia.it" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="apps">
-                        <img src="img/optimized/colorsmc.webp" alt="Minecraft Color" width="1536" height="1024" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Applicazioni</span>
-                            <h3>Minecraft Color</h3>
-                            <p>Applicazione web per Sviluppatori, utile per scrivere i testi colorati per Minecraft.</p>
-                            <a href="https://giovannispezia.github.io/MinecraftColors/" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="apps">
-                        <img src="img/optimized/SnakeGame.webp" alt="Anteprima del gioco Snake" width="686" height="386" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Applicazioni</span>
-                            <h3>SnakeGame</h3>
-                            <p>Minigioco del serpentino che ha l'obiettivo di mangiare la mela.</p>
-                            <a href="File/SnakeGame.jar" class="btn-secondary" target="_blank" rel="noopener noreferrer">Download Windows</a>
-                            <a href="File/SnakeGameMacOS.jar" class="btn-secondary" target="_blank" rel="noopener noreferrer">Download MacOS</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="apps">
-                        <img src="img/optimized/RunnerGame.webp" alt="RunnerGame" width="1536" height="1024" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Applicazioni</span>
-                            <h3>RunnerGame</h3>
-                            <p>Minigioco di una macchinina che deve saltare gli ostacoli (versione nuova simile al dinosauro di google).</p>
-                            <a href="File/RunnerGame.jar" class="btn-secondary" target="_blank" rel="noopener noreferrer">Download</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="apps">
-                        <img src="img/optimized/tris.webp" alt="Tris" width="1536" height="1024" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Applicazioni</span>
-                            <h3>Tris</h3>
-                            <p>Minigioco del Tris. E' possibile giocare in modalità multiplayer con altri utenti.</p>
-                            <a href="File/Tris.jar" class="btn-secondary" target="_blank" rel="noopener noreferrer">Download</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="video" data-featured-order="2">
-                        <img src="img/optimized/coralmcbanner.webp" alt="CoralMC KitPvP" width="683" height="384" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Video</span>
-                            <h3>CoralMC Short per il KitPvP</h3>
-                            <p>Ho realizzato un video short per il kitpvp di coralmc come editor.</p>
-                            <a href="https://www.youtube.com/shorts/QKxSr0NSR3A" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="video">
-                        <img src="img/optimized/coralmcbanner.webp" alt="CoralMC Prison" width="683" height="384" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Video</span>
-                            <h3>CoralMC Short per il Prison</h3>
-                            <p>Ho realizzato un video short per il Prison di coralmc come editor.</p>
-                            <a href="https://www.youtube.com/shorts/DQ2-fuRQqxM" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="video">
-                        <img src="img/optimized/tiktok-bed.webp" alt="La parte più difficile? Alzarsi dal letto" width="1080" height="1920" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Video</span>
-                            <h3>Alzarsi dal letto</h3>
-                            <p>La parte più difficile della giornata raccontata in uno short.</p>
-                            <a href="https://www.tiktok.com/@giospezia06/video/7658240551220727072" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="video" data-featured-order="3">
-                        <img src="img/optimized/tiktok-calisthenics.webp" alt="Consiglio per il primo giorno di calisthenics" width="1080" height="1920" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Video</span>
-                            <h3>Il primo giorno di calisthenics</h3>
-                            <p>Il consiglio che avrei voluto ricevere quando ho iniziato calisthenics.</p>
-                            <a href="https://www.tiktok.com/@giospezia06/video/7656724370647239968" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="video">
-                        <img src="img/optimized/tiktok-lat-machine.webp" alt="Ritorno alla lat machine dopo un anno e mezzo" width="1080" height="1920" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Video</span>
-                            <h3>Ritorno alla lat machine</h3>
-                            <p>Il ritorno a un esercizio dopo un anno e mezzo di pausa.</p>
-                            <a href="https://www.tiktok.com/@giospezia06/video/7648948326599118112" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="video">
-                        <img src="img/optimized/tiktok-fitness-products.webp" alt="Primo ordine di prodotti fitness" width="1014" height="1473" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Video</span>
-                            <h3>Primo ordine fitness</h3>
-                            <p>Unboxing del primo ordine di prodotti dedicati a calisthenics e fitness.</p>
-                            <a href="https://www.tiktok.com/@giospezia06/video/7585234556383415574" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card" data-category="video" data-featured-order="6">
-                        <img src="img/optimized/tiktok-spiderman-ai.webp" alt="Spider-Man: The Era of a New Hero" width="1048" height="1518" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <span class="project-kind">Video</span>
-                            <h3>Spider-Man: The Era of a New Hero</h3>
-                            <p>Primo esperimento di utilizzo dell'intelligenza artificiale per creare un video.</p>
-                            <a href="https://www.tiktok.com/@giospezia06/video/7679362906156289313" class="btn-secondary" target="_blank" rel="noopener noreferrer">Visualizza</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Sezione Clienti -->
-        <section id="clients" class="clients-section">
-            <div class="container">
-                <div class="clients-heading">
-                    <div><span class="section-kicker">06 / COLLABORAZIONI</span><h2>Persone e progetti con cui ho lavorato<span>.</span></h2></div>
-                    <div class="clients-controls" aria-label="Scorri le collaborazioni"><button type="button" data-client-prev aria-label="Collaborazioni precedenti"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" data-client-next aria-label="Collaborazioni successive"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
-                </div>
-
-                <div class="clients-wrapper">
-                    <div class="clients-track" id="clientsTrack">
-                        <div class="client-card">
-                            <img src="img/optimized/crearredo.png" alt="Crearredo s.r.l., consulenze immobiliari" draggable="false" style="user-select: none;" width="1600" height="801" loading="lazy" decoding="async">
-                            <p>Crearredo <br> Agenzia Immobiliare</p>
-                        </div>
-
-                        <div class="client-card">
-                            <img src="img/optimized/coralmc.webp" alt="CoralMC" draggable="false" style="user-select: none;" width="633" height="353" loading="lazy" decoding="async">
-                            <p>CoralMC Network <br> +1000 giocatori </p>
-                        </div>
-
-                        <div class="client-card">
-                            <img src="img/optimized/BuildProfit.webp" alt="BuildProfit" draggable="false" style="user-select: none;" width="1080" height="1080" loading="lazy" decoding="async">
-                            <p>BuildProfit <br> +400 utenti </p>
-                        </div>
-
-                        <div class="client-card">
-                            <img src="img/optimized/cosmoverse.webp" alt="CosmoVerse" draggable="false" style="user-select: none;" width="428" height="373" loading="lazy" decoding="async">
-                            <p>CosmoVerse Community <br> +50 utenti </p>
-                        </div>
-
-                        <div class="client-card">
-                            <img src="img/optimized/zShowly.webp" alt="zShowly" draggable="false" style="user-select: none;" width="640" height="640" loading="lazy" decoding="async">
-                            <p>zShowly YouTuber <br> +200 iscritti </p>
-                        </div>
-
-                        <div class="client-card">
-                            <img src="img/optimized/MythicMaster.webp" alt="MythicMaster" draggable="false" style="user-select: none;" width="2444" height="2624" loading="lazy" decoding="async">
-                            <p>MythicMaster <br> GDR Community</p>
-                        </div>
-                    </div>
-                    <div class="clients-meter" aria-hidden="true"><span></span></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sezione Mini Discount (Instant Gaming) -->
-        <section class="mini-discount">
-            <div class="container">
-                <div class="partners-heading"><div><span class="section-kicker">07 / PARTNER</span><h2>Codici da usare<span>.</span></h2></div><p>Se ti sono utili, qui trovi i codici da copiare prima del checkout.</p></div>
-                <div class="mini-discount-card">
-                    <!-- LEFT -->
-                    <div class="mini-discount-left">
-                        <div class="mini-discount-badge">
-                            <i class="fa-solid fa-tag"></i>
-                            <span>Codice Sconto</span>
-                        </div>
-
-                        <h3>Instant Gaming</h3>
-
-                        <p>Videogiochi, DLC e gift card scontati. Usa il mio codice al checkout:</p>
-
-                        <div class="mini-discount-code-wrap">
-                            <span class="mini-discount-code" id="igCode">Spicy</span>
-                            <button class="mini-discount-copy" id="copyIgCode" type="button">
-                                <i class="fa-regular fa-copy"></i>
-                                Copia
-                            </button>
-                        </div>
-
-                        <div class="mini-discount-actions">
-                            <a href="https://www.instant-gaming.com/?igr=giospicy" target="_blank" rel="noopener" class="mini-discount-btn">
-                                Vai su Instant Gaming
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-
-                        <small class="mini-discount-note">
-                            *Codice soggetto a disponibilità/promozioni del sito.
-                        </small>
-                    </div>
-
-                    <!-- RIGHT (decorativo) -->
-                    <div class="mini-discount-right" aria-hidden="true">
-                        <div class="mini-discount-icon">
-                            <i class="fa-solid fa-gamepad"></i>
-                        </div>
-                        <div class="mini-discount-glow"></div>
-                    </div>
-                </div>
-
-                <div class="mini-discount-card">
-                    <!-- LEFT -->
-                    <div class="mini-discount-left">
-                        <div class="mini-discount-badge">
-                            <i class="fa-solid fa-tag"></i>
-                            <span>Codice Sconto</span>
-                        </div>
-
-                        <h3>PushMore</h3>
-
-                        <p>Integratori e equipment sportivi. Usa il mio codice al checkout:</p>
-
-                        <div class="mini-discount-code-wrap">
-                            <span class="mini-discount-code" id="pmCode">Spicy -27%</span>
-                            <button class="mini-discount-copy" id="copyPmCode" type="button">
-                                <i class="fa-regular fa-copy"></i>
-                                Copia
-                            </button>
-                        </div>
-
-                        <div class="mini-discount-actions">
-                            <a href="https://www.pushmore.it/" target="_blank" rel="noopener" class="mini-discount-btn">
-                                Vai su PushMore
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-
-                        <small class="mini-discount-note">
-                            *Codice soggetto a disponibilità/promozioni del sito.
-                        </small>
-                    </div>
-
-                    <!-- RIGHT (decorativo) -->
-                    <div class="mini-discount-right" aria-hidden="true">
-                        <div class="mini-discount-icon">
-                            <i class="fa-solid fa-dumbbell"></i>
-                        </div>
-                        <div class="mini-discount-glow"></div>
-                    </div>
-                </div>
-
-                <div class="mini-discount-card">
-                    <!-- LEFT -->
-                    <div class="mini-discount-left">
-                        <div class="mini-discount-badge">
-                            <i class="fa-solid fa-tag"></i>
-                            <span>Codice Sconto</span>
-                        </div>
-
-                        <h3>VitaStrong</h3>
-
-                        <p>Integratori e nutrizione sportiva. Usa il mio codice al checkout:</p>
-
-                        <div class="mini-discount-code-wrap">
-                            <span class="mini-discount-code" id="vsCode">Spicy -20%</span>
-                            <button class="mini-discount-copy" id="copyVsCode" type="button">
-                                <i class="fa-regular fa-copy"></i>
-                                Copia
-                            </button>
-                        </div>
-
-                        <div class="mini-discount-actions">
-                            <a href="https://www.vitastrong.it/" target="_blank" rel="noopener" class="mini-discount-btn">
-                                Vai su VitaStrong
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-
-                        <small class="mini-discount-note">
-                            *Codice soggetto a disponibilità/promozioni del sito.
-                        </small>
-                    </div>
-
-                    <!-- RIGHT (decorativo) -->
-                    <div class="mini-discount-right" aria-hidden="true">
-                        <div class="mini-discount-icon">
-                            <i class="fa-solid fa-heart-pulse"></i>
-                        </div>
-                        <div class="mini-discount-glow"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sezione Contact Me -->
-        <section id="contact" class="contact-section">
-            <div class="container contact-final">
-                <div><span class="section-kicker">08 / FACCIAMO SPAZIO ALLE IDEE</span><h2>Hai qualcosa<br>in mente<span>?</span></h2><p>Parliamo del tuo progetto, di una collaborazione o semplicemente di un’idea da esplorare.</p></div>
-                <div class="contact-final-action"><span>SCRIVIMI DIRETTAMENTE</span><a href="contact/" class="contact-btn">Inizia una conversazione <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="mailto:gio@giospezia.it" class="contact-final-email">gio@giospezia.it</a></div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="footer site-footer">
-            <div class="footer-shell">
-                <div class="footer-top">
-                    <div class="footer-identity">
-                        <a class="footer-brand" href="">Gio<span>Spezia.</span></a>
-                        <p class="footer-statement">Progetti, persone e idee in movimento.</p>
-                    </div>
-                    <nav class="footer-col" aria-label="Esplora il sito">
-                        <span class="footer-col-label">ESPLORA</span>
-                        <a href="">Home</a>
-                        <a href="social/">Social</a>
-                        <a href="staffexp/">Staff Experience</a>
-                        <a href="eventi/">Eventi</a>
-                        <a href="contact/">Contatti</a>
-                    </nav>
-                    <div class="footer-col">
-                        <span class="footer-col-label">SEGUIMI</span>
-                        <a href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-                        <a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-                        <a href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                        <a href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    </div>
-                </div>
-                <div class="footer-bottom">
-                    <small>© <span data-site-year>2026</span> Giovanni Spezia. Tutti i diritti riservati.</small>
-                    <a href="mailto:gio@giospezia.it">gio@giospezia.it</a>
-                    <a href="privacy/">Informativa sulla privacy</a>
-                </div>
-            </div>
-        </footer>
-    </div>
-
-    <!-- Back to Top Button -->
-    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
-
-    <!-- JavaScript -->
-    <script src="js/language.js?v=about-scroll-5"></script>
-    <script src="js/script.js?v=glass-interaction-2"></script>
-    <script src="js/home-polish.js?v=studio-1"></script>
-    <script src="js/about-showcase.js?v=2"></script>
-
-    <script>
-        // Script Anno di Nascita
-        const annoNascita = 2006;
-        const oggi = new Date();
-        const annoCorrente = oggi.getFullYear();
-        const meseCorrente = oggi.getMonth() + 1;
-        const giornoCorrente = oggi.getDate();
-
-        const meseNascita = 8;
-        const giornoNascita = 10;
-
-        let eta = annoCorrente - annoNascita;
-
-        if (meseCorrente < meseNascita || (meseCorrente === meseNascita && giornoCorrente < giornoNascita)) {
-            eta--;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Giovanni Spezia","alternateName":"GioSpezia","url":"https://giospezia.it/","image":"https://giospezia.it/img/foto/ritratto-treno.jpg","sameAs":["https://www.instagram.com/giospezia06/","https://www.youtube.com/@GioSpezia","https://www.tiktok.com/@giospezia06","https://www.facebook.com/profile.php?id=61579622813173","https://www.twitch.tv/giospezia","https://t.me/GiovaSpezia","https://github.com/giovannispezia","https://www.linkedin.com/in/giovanni-spezia-71577124b/"]}</script>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      // Segnala al CSS che è in corso il passaggio da una pagina all'altra.
+      const page = document.documentElement.classList;
+      addEventListener('pageswap', (e) => { if (e.viewTransition) page.add('leaving'); });
+      addEventListener('pagereveal', (e) => {
+        page.toggle('leaving', Boolean(e.viewTransition));
+        e.viewTransition?.finished.finally(() => page.remove('leaving'));
+      });
+      // Schermata di caricamento: solo entrando nel sito o ricaricando, mai tra una pagina e l'altra.
+      try {
+        const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        if ((reload || !sessionStorage.getItem('intro')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('loading');
+          setTimeout(() => document.documentElement.classList.remove('loading'), 7000);
         }
+        sessionStorage.setItem('intro', '1');
+      } catch {}
+    })();
+  </script>
+  <title>GioSpezia — Progetti, video e movimento</title>
+  <meta name="description" content="Il mondo di GioSpezia: progetti, tecnologia, video, community e calisthenics.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://giospezia.it/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GioSpezia">
+  <meta property="og:title" content="GioSpezia — Progetti, video e movimento">
+  <meta property="og:description" content="Il mondo di GioSpezia: progetti, tecnologia, video, community e calisthenics.">
+  <meta property="og:url" content="https://giospezia.it/">
+  <meta property="og:image" content="https://giospezia.it/img/logo/anteprima.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/logo/gs-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="img/logo/gs.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/logo/gs-180.png">
+  <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <link rel="stylesheet" href="css/site.css?v=7">
+</head>
+<body>
+  <div class="load" aria-hidden="true"><div class="load-bg"><span>Progetti, video e movimento.</span><b>0</b></div><svg class="mark" viewBox="3 4 52 32" aria-hidden="true"><path pathLength="1" d="M25 7H14A8 8 0 0 0 6 15V25A8 8 0 0 0 14 33H45.500A6.500 6.500 0 0 0 45.500 20H40.500A6.500 6.500 0 0 1 40.500 7H52"/><path pathLength="1" d="M17 20H26V33"/></svg></div>
+  <a class="skip" href="#main">Vai al contenuto</a>
 
-        document.getElementById("eta").textContent = eta;
-    </script>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><svg class="mark" viewBox="3 4 52 32" aria-hidden="true"><path pathLength="1" d="M25 7H14A8 8 0 0 0 6 15V25A8 8 0 0 0 14 33H45.500A6.500 6.500 0 0 0 45.500 20H40.500A6.500 6.500 0 0 1 40.500 7H52"/><path pathLength="1" d="M17 20H26V33"/></svg><span>GioSpezia</span></a>
+      <nav class="nav" id="menu" aria-label="Menu principale">
+        <ul>
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="social/">Social</a></li>
+          <li><a href="staffexp/">Staff Experience</a></li>
+          <li><a href="eventi/">Eventi</a></li>
+          <li><a href="contact/">Contatti</a></li>
+        </ul>
+        <div class="nav-end">
+          <a class="btn" href="mailto:gio@giospezia.it"><i class="i i-envelope" aria-hidden="true"></i> gio@giospezia.it</a>
+          <div class="btns"><a class="round" href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="i i-instagram" aria-hidden="true"></i></a><a class="round" href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="i i-youtube" aria-hidden="true"></i></a><a class="round" href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="i i-linkedin-in" aria-hidden="true"></i></a><a class="round" href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="i i-github" aria-hidden="true"></i></a><div class="lang" role="group" aria-label="Lingua"><button type="button" data-lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" aria-label="English">EN</button></div></div>
+        </div>
+      </nav>
+      <div class="tools">
+        <button class="search" type="button" data-palette aria-label="Cerca nel sito"><i class="i i-magnifying-glass" aria-hidden="true"></i><span>Cerca</span><kbd>Ctrl K</kbd></button>
+        <div class="lang" role="group" aria-label="Lingua"><button type="button" data-lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" aria-label="English">EN</button></div>
+        <button class="round" type="button" data-theme-toggle aria-label="Cambia tema"><i class="i i-sun" aria-hidden="true"></i><i class="i i-moon" aria-hidden="true"></i></button>
+        <button class="round burger" type="button" aria-label="Apri il menu" aria-controls="menu" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="hero wrap" aria-label="Presentazione di Giovanni Spezia">
+      <div class="hero-text">
+        <div>
+          <h1 class="name react" aria-label="Giovanni Spezia"><span aria-hidden="true">Giovanni</span><span aria-hidden="true">Spezia</span></h1>
+          <p class="lead">Progetti, video e movimento.</p>
+        </div>
+        <div class="moments" role="group" aria-label="Tre momenti">
+          <button class="moment" type="button" aria-pressed="true"><span>Creo.</span><span>Progetti che prendono forma.</span><i></i></button>
+          <button class="moment" type="button" aria-pressed="false"><span>Mi metto alla prova.</span><span>Studio, sperimento, ricomincio.</span><i></i></button>
+          <button class="moment" type="button" aria-pressed="false"><span>Racconto.</span><span>Quello che faccio, quello che imparo.</span><i></i></button>
+        </div>
+      </div>
+      <div class="stage">
+        <img class="on" src="img/foto/ritratto.webp" alt="Ritratto di Giovanni Spezia" fetchpriority="high">
+        <img src="img/foto/front-lever.webp" alt="Giovanni allena il front lever alle parallele">
+        <img src="img/foto/spogliatoio.webp" alt="Giovanni si fotografa allo specchio nello spogliatoio" style="object-position:40% 45%">
+      </div>
+    </section>
+
+    <section class="sec wrap about" id="about">
+      <figure class="photo">
+        <img src="img/foto/ritratto-treno.jpg" alt="Giovanni Spezia, in un ritratto" width="960" height="1280" loading="lazy" decoding="async">
+        <figcaption><strong>Giovanni Spezia</strong><span class="muted">Cybersecurity · Ethical Hacking</span></figcaption>
+      </figure>
+      <div>
+        <h2>Curioso per natura. Attento alla sicurezza.</h2>
+        <p class="big"><span class="fill"><span>Ciao! Sono Giovanni Spezia, ho</span> <span id="eta">20</span> <span>anni e le mie passioni principali sono la cybersecurity e il calisthenics.</span></span></p>
+        <p>Mi sto specializzando in cybersecurity ed ethical hacking: mi piace mettermi alla prova, capire come funzionano i sistemi e imparare a proteggerli.</p>
+        <ul class="tags"><li>Cybersecurity</li><li>Calisthenics</li><li>Crescita personale</li></ul>
+        <ul class="ways">
+          <li><a href="#percorso">Sicurezza delle reti <i class="i i-arrow-down" aria-hidden="true"></i></a></li>
+          <li><a href="#founder">MythicMaster <i class="i i-arrow-down" aria-hidden="true"></i></a></li>
+          <li><a href="social/">Video e community <i class="i i-arrow-right" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="competenze">
+      <div class="head">
+        <h2>Il mio stack</h2>
+        <p>Studio sicurezza delle reti e sviluppo software. Questi sono i linguaggi e gli strumenti che uso nei progetti e continuo ad approfondire.</p>
+      </div>
+      <div class="stack">
+        <div class="tiles" role="group" aria-label="Linguaggi e tecnologie web">
+          <button class="tile" type="button" aria-pressed="true" data-name="Java" data-text="Progetti e plugin per Minecraft, dalla logica alle funzionalità su misura."><span class="glyph" aria-hidden="true"><i class="i i-java" aria-hidden="true"></i></span>Java</button>
+          <button class="tile" type="button" aria-pressed="false" data-name="Python" data-text="Script, automazioni e piccoli strumenti per sperimentare nuove idee."><span class="glyph" aria-hidden="true"><i class="i i-python" aria-hidden="true"></i></span>Python</button>
+          <button class="tile" type="button" aria-pressed="false" data-name="C" data-text="Basi della programmazione, algoritmi e gestione dei dati."><span class="glyph" aria-hidden="true">C</span>C</button>
+          <button class="tile" type="button" aria-pressed="false" data-name="C++" data-text="Strutture dati e programmazione orientata agli oggetti."><span class="glyph" aria-hidden="true">C++</span>C++</button>
+          <button class="tile" type="button" aria-pressed="false" data-name="JavaScript" data-text="Interazioni e funzionalità che rendono vive le interfacce web."><span class="glyph" aria-hidden="true"><i class="i i-js" aria-hidden="true"></i></span>JavaScript</button>
+          <button class="tile" type="button" aria-pressed="false" data-name="HTML" data-text="Struttura delle pagine web, contenuti chiari e markup semantico."><span class="glyph" aria-hidden="true"><i class="i i-html5" aria-hidden="true"></i></span>HTML</button>
+          <button class="tile" type="button" aria-pressed="false" data-name="CSS" data-text="Layout responsivi, dettagli visivi e animazioni delle interfacce."><span class="glyph" aria-hidden="true"><i class="i i-css3-alt" aria-hidden="true"></i></span>CSS</button>
+          <button class="tile" type="button" aria-pressed="false" data-name="PHP" data-text="Logica lato server e sviluppo di applicazioni web."><span class="glyph" aria-hidden="true"><i class="i i-php" aria-hidden="true"></i></span>PHP</button>
+          <button class="tile" type="button" aria-pressed="false" data-name="SQL" data-text="Query e organizzazione dei dati nei database relazionali."><span class="glyph" aria-hidden="true"><i class="i i-database" aria-hidden="true"></i></span>SQL</button>
+        </div>
+        <div class="focus" aria-live="polite">
+          <span class="glyph" aria-hidden="true"><i class="i i-java" aria-hidden="true"></i></span>
+          <div class="focus-txt">
+            <h3>Java</h3>
+            <p>Progetti e plugin per Minecraft, dalla logica alle funzionalità su misura.</p>
+            <a class="link" href="#projects">Esplora i progetti <i class="i i-arrow-down" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="kits">
+        <div><h3>Librerie e runtime</h3><ul class="tags"><li><i class="i i-node-js" aria-hidden="true"></i>Node.js</li><li><i class="i i-react" aria-hidden="true"></i>React</li><li><i class="i i-discord" aria-hidden="true"></i>discord.js</li></ul></div>
+        <div><h3>Strumenti e piattaforme</h3><ul class="tags"><li><i class="i i-git-alt" aria-hidden="true"></i>Git</li><li><i class="i i-github" aria-hidden="true"></i>GitHub</li><li><i class="i i-linux" aria-hidden="true"></i>Linux</li><li><i class="i i-windows" aria-hidden="true"></i>Windows</li><li><i class="i i-apple" aria-hidden="true"></i>macOS</li><li><i class="i i-leaf" aria-hidden="true"></i>MongoDB</li><li><i class="i i-database" aria-hidden="true"></i>MySQL</li><li><i class="i i-code" aria-hidden="true"></i>VS Code</li><li><i class="i i-terminal" aria-hidden="true"></i>IntelliJ</li><li><i class="i i-moon" aria-hidden="true"></i>Eclipse</li></ul></div>
+        <div><h3>Focus attuale</h3><ul class="tags"><li>Cybersecurity</li><li>Sicurezza delle reti</li><li>Sviluppo software</li><li>Progetti personali</li></ul></div>
+      </div>
+    </section>
+
+    <section class="sec wrap path" id="percorso">
+      <div class="path-side">
+        <h2>Dalle basi tecniche alla cybersecurity.</h2>
+        <p>Studio e formazione sul campo hanno costruito le basi del mio percorso. Oggi continuo a specializzarmi nella sicurezza delle reti.</p>
+        <div class="now"><span>Ora</span><strong>Università degli Studi di Milano</strong><span>Sicurezza delle Reti Informatiche</span></div>
+      </div>
+      <ol class="steps" aria-label="Percorso di formazione ed esperienze">
+        <li><span class="kind">Istruzione, formazione tecnica</span><h3>Istituto Tecnico Informatico</h3><p>Le basi informatiche e tecniche da cui è iniziato il mio percorso.</p></li>
+        <li><span class="kind">Esperienza PCTO, percorso formativo</span><h3>Capgemini</h3><p>Un’esperienza formativa in un contesto aziendale internazionale.</p></li>
+        <li><span class="kind">Esperienza PCTO, percorso formativo</span><h3>De Nora</h3><p>Un’altra tappa di orientamento e crescita attraverso il PCTO.</p></li>
+        <li><span class="kind">Università, in corso</span><h3>Università degli Studi di Milano</h3><p><strong>Sicurezza delle Reti Informatiche</strong><br>Corso attualmente in corso per approfondire reti e sicurezza.</p></li>
+      </ol>
+    </section>
+
+    <section class="sec wrap" id="services">
+      <div class="head">
+        <h2>Competenze che prendono forma</h2>
+        <p>Dal codice ai contenuti: scelgo strumenti e linguaggi diversi per dare forma a idee concrete.</p>
+      </div>
+      <div class="serv">
+        <details name="servizi" open>
+          <summary><i class="i i-globe" aria-hidden="true"></i><span>Siti web</span><i class="i i-plus" aria-hidden="true"></i></summary>
+          <div class="serv-in"><p>Realizzo siti web su misura, curando struttura, interfaccia e usabilità, con integrazioni e database quando servono.</p><a class="btn" href="contact/">Contattami</a></div>
+        </details>
+        <details name="servizi">
+          <summary><i class="i i-laptop-code" aria-hidden="true"></i><span>Programmi e applicazioni</span><i class="i i-plus" aria-hidden="true"></i></summary>
+          <div class="serv-in"><p>Sviluppo programmi e applicazioni su misura, trasformando un’esigenza concreta in uno strumento semplice da usare.</p><a class="btn" href="contact/">Parliamone</a></div>
+        </details>
+        <details name="servizi">
+          <summary><i class="i i-cubes" aria-hidden="true"></i><span>Plugin custom per Minecraft</span><i class="i i-plus" aria-hidden="true"></i></summary>
+          <div class="serv-in"><p>Creo plugin personalizzati per server Minecraft: meccaniche, strumenti e funzioni pensate per ogni progetto.</p><a class="btn" href="contact/">Richiedi un plugin</a></div>
+        </details>
+        <details name="servizi">
+          <summary><i class="i i-instagram" aria-hidden="true"></i><span>Social Media Manager</span><i class="i i-plus" aria-hidden="true"></i></summary>
+          <div class="serv-in"><p>Gestione e ottimizzazione di profili social, con particolare attenzione a Instagram e altre piattaforme.</p><a class="btn" href="contact/">Contattami</a></div>
+        </details>
+        <details name="servizi">
+          <summary><i class="i i-video" aria-hidden="true"></i><span>Video Editing</span><i class="i i-plus" aria-hidden="true"></i></summary>
+          <div class="serv-in"><p>Editing di video per YouTube o anche per altre piattaforme. Posso anche realizzare video brevi.</p><a class="btn" href="contact/">Contattami</a></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="founder">
+      <div class="head">
+        <h2>MythicMaster / Founder</h2>
+        <p>Un progetto in cui sviluppo e community crescono insieme.</p>
+      </div>
+      <a class="founder-img" href="https://www.mythicmaster.it/" target="_blank" rel="noopener noreferrer" aria-label="Apri il sito di MythicMaster in una nuova scheda"><img src="img/progetti/mythicmaster.webp" alt="MythicMaster, community di Dungeons &amp; Dragons" width="1536" height="1024" loading="lazy" decoding="async"></a>
+      <div class="founder-txt">
+        <ul class="tags"><li>Owner</li><li>Senior Developer</li><li>Principale sviluppatore</li></ul>
+        <div>
+          <p>Sono Owner e Senior Developer di MythicMaster, oltre a esserne il principale sviluppatore. Seguo lo sviluppo tecnico del progetto e contribuisco alla crescita della community dedicata a Dungeons &amp; Dragons.</p>
+          <a class="btn" href="https://www.mythicmaster.it/" target="_blank" rel="noopener noreferrer">Visita MythicMaster <i class="i i-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="projects">
+      <div class="head">
+        <h2>Progetti e contenuti</h2>
+        <p>Una selezione di ciò che ho costruito, creato e condiviso.</p>
+      </div>
+      <div class="bar">
+        <div class="pills" role="group" aria-label="Filtra i progetti" data-filter-for="#project-list" data-count="risultato|risultati">
+          <button class="pill" type="button" data-filter="all" aria-pressed="true">Tutti</button>
+          <button class="pill" type="button" data-filter="sites" aria-pressed="false">Siti web</button>
+          <button class="pill" type="button" data-filter="plugins" aria-pressed="false">Plugin</button>
+          <button class="pill" type="button" data-filter="apps" aria-pressed="false">Applicazioni</button>
+          <button class="pill" type="button" data-filter="video" aria-pressed="false">Video</button>
+        </div>
+        <output aria-live="polite"></output>
+        <div class="views" role="group" aria-label="Scegli la vista">
+          <button class="round" type="button" data-view="grid" aria-pressed="true" aria-label="Griglia"><i class="i i-table-cells-large" aria-hidden="true"></i></button>
+          <button class="round" type="button" data-view="list" aria-pressed="false" aria-label="Elenco"><i class="i i-list" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="projects" id="project-list">
+          <article class="proj" data-cat="sites">
+            <a class="shot" href="https://www.mythicmaster.it/" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: MythicMaster"><img src="img/progetti/mythicmaster.webp" alt="MythicMaster" loading="lazy" decoding="async"></a>
+            <span class="kind">Siti web</span>
+            <h3>MythicMaster</h3>
+            <p>Una Community di Dungeons &amp; Dragons</p>
+            <div class="links"><a class="link" href="https://www.mythicmaster.it/" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: MythicMaster"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="video">
+            <a class="shot" href="https://www.youtube.com/shorts/QKxSr0NSR3A" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: CoralMC Short per il KitPvP"><img src="img/progetti/coralmc-short.webp" alt="CoralMC KitPvP" loading="lazy" decoding="async"></a>
+            <span class="kind">Video</span>
+            <h3>CoralMC Short per il KitPvP</h3>
+            <p>Ho realizzato un video short per il kitpvp di coralmc come editor.</p>
+            <div class="links"><a class="link" href="https://www.youtube.com/shorts/QKxSr0NSR3A" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: CoralMC Short per il KitPvP"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="video">
+            <a class="shot" href="https://www.tiktok.com/@giospezia06/video/7656724370647239968" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: Il primo giorno di calisthenics"><img src="img/video/tiktok-calisthenics.webp" alt="Consiglio per il primo giorno di calisthenics" loading="lazy" decoding="async"></a>
+            <span class="kind">Video</span>
+            <h3>Il primo giorno di calisthenics</h3>
+            <p>Il consiglio che avrei voluto ricevere quando ho iniziato calisthenics.</p>
+            <div class="links"><a class="link" href="https://www.tiktok.com/@giospezia06/video/7656724370647239968" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: Il primo giorno di calisthenics"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="plugins">
+            <a class="shot" href="https://github.com/GiovanniSpezia/SpicyQoL" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: SpicyQoL"><img src="img/progetti/spicyqol.webp" alt="SpicyQoL" loading="lazy" decoding="async"></a>
+            <span class="kind">Plugin</span>
+            <h3>SpicyQoL</h3>
+            <p>Un moderno e ottimizzato Quality of Life plugin per il proprio Server Minecraft.</p>
+            <div class="links"><a class="link" href="https://github.com/GiovanniSpezia/SpicyQoL" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: SpicyQoL"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a><a class="link" href="https://hangar.papermc.io/spicy/SpicyQoL" target="_blank" rel="noopener noreferrer" aria-label="Download: SpicyQoL"><span>Download</span> <i class="i i-download" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="sites">
+            <a class="shot" href="https://www.crearredo.net/" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: Crearredo"><img src="img/progetti/crearredo.webp" alt="Crearredo s.r.l., consulenze immobiliari" loading="lazy" decoding="async"></a>
+            <span class="kind">Siti web</span>
+            <h3>Crearredo</h3>
+            <p>Agenzia Immobiliare</p>
+            <div class="links"><a class="link" href="https://www.crearredo.net/" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: Crearredo"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="video">
+            <a class="shot" href="https://www.tiktok.com/@giospezia06/video/7679362906156289313" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: Spider-Man: The Era of a New Hero"><img src="img/video/tiktok-spiderman-ai.webp" alt="Spider-Man: The Era of a New Hero" loading="lazy" decoding="async" style="object-position:50% 22%"></a>
+            <span class="kind">Video</span>
+            <h3>Spider-Man: The Era of a New Hero</h3>
+            <p>Primo esperimento di utilizzo dell'intelligenza artificiale per creare un video.</p>
+            <div class="links"><a class="link" href="https://www.tiktok.com/@giospezia06/video/7679362906156289313" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: Spider-Man: The Era of a New Hero"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="plugins">
+            <a class="shot" href="https://github.com/GiovanniSpezia/BoomCraft" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: BoomCraft"><img src="img/progetti/boomcraft.webp" alt="BoomCraft, plugin Minecraft" loading="lazy" decoding="async"></a>
+            <span class="kind">Plugin</span>
+            <h3>BoomCraft</h3>
+            <p>Un plugin per le esplosioni moderno, potente e ottimizzato per i server di Minecraft.</p>
+            <div class="links"><a class="link" href="https://github.com/GiovanniSpezia/BoomCraft" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: BoomCraft"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a><a class="link" href="File/BoomCraft.jar" download aria-label="Download: BoomCraft"><span>Download</span> <i class="i i-download" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="sites">
+            <a class="shot" href="https://cpstest.giospezia.it" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: CPS Test"><img src="img/progetti/cps-test.svg" alt="ClickPace, CPS test" loading="lazy" decoding="async"></a>
+            <span class="kind">Siti web</span>
+            <h3>CPS Test</h3>
+            <p>Test CPS minimale in nero e arancione: record per durata, grafico dei click, tema chiaro e scuro. Solo HTML, CSS e JavaScript.</p>
+            <div class="links"><a class="link" href="https://cpstest.giospezia.it" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: CPS Test"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="sites">
+            <a class="shot" href="https://inkpace.giospezia.it" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: Inkpace"><img src="img/progetti/inkpace.svg" alt="Inkpace, practise typing calmly" loading="lazy" decoding="async"></a>
+            <span class="kind">Siti web</span>
+            <h3>Inkpace</h3>
+            <p>Un progetto personale in HTML, CSS e JavaScript puri. L’idea è semplice: niente account, niente pubblicità, solo tu e le parole.</p>
+            <div class="links"><a class="link" href="https://inkpace.giospezia.it" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: Inkpace"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="apps">
+            <a class="shot" href="https://giovannispezia.github.io/MinecraftColors/" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: Minecraft Color"><img src="img/progetti/minecraft-color.webp" alt="Minecraft Color" loading="lazy" decoding="async"></a>
+            <span class="kind">Applicazioni</span>
+            <h3>Minecraft Color</h3>
+            <p>Applicazione web per Sviluppatori, utile per scrivere i testi colorati per Minecraft.</p>
+            <div class="links"><a class="link" href="https://giovannispezia.github.io/MinecraftColors/" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: Minecraft Color"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="apps">
+            <a class="shot" href="File/SnakeGame.jar" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: SnakeGame"><img src="img/progetti/snakegame.webp" alt="Anteprima del gioco Snake" loading="lazy" decoding="async"></a>
+            <span class="kind">Applicazioni</span>
+            <h3>SnakeGame</h3>
+            <p>Minigioco del serpentino che ha l'obiettivo di mangiare la mela.</p>
+            <div class="links"><a class="link" href="File/SnakeGame.jar" download aria-label="Download Windows: SnakeGame"><span>Download Windows</span> <i class="i i-download" aria-hidden="true"></i></a><a class="link" href="File/SnakeGameMacOS.jar" download aria-label="Download MacOS: SnakeGame"><span>Download MacOS</span> <i class="i i-download" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="apps">
+            <a class="shot" href="File/RunnerGame.jar" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: RunnerGame"><img src="img/progetti/runnergame.webp" alt="RunnerGame" loading="lazy" decoding="async"></a>
+            <span class="kind">Applicazioni</span>
+            <h3>RunnerGame</h3>
+            <p>Minigioco di una macchinina che deve saltare gli ostacoli (versione nuova simile al dinosauro di google).</p>
+            <div class="links"><a class="link" href="File/RunnerGame.jar" download aria-label="Download: RunnerGame"><span>Download</span> <i class="i i-download" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="apps">
+            <a class="shot" href="File/Tris.jar" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: Tris"><img src="img/progetti/tris.webp" alt="Tris" loading="lazy" decoding="async"></a>
+            <span class="kind">Applicazioni</span>
+            <h3>Tris</h3>
+            <p>Minigioco del Tris. È possibile giocare in modalità multiplayer con altri utenti.</p>
+            <div class="links"><a class="link" href="File/Tris.jar" download aria-label="Download: Tris"><span>Download</span> <i class="i i-download" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="video">
+            <a class="shot" href="https://www.youtube.com/shorts/DQ2-fuRQqxM" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: CoralMC Short per il Prison"><img src="img/progetti/coralmc-short.webp" alt="CoralMC Prison" loading="lazy" decoding="async"></a>
+            <span class="kind">Video</span>
+            <h3>CoralMC Short per il Prison</h3>
+            <p>Ho realizzato un video short per il Prison di coralmc come editor.</p>
+            <div class="links"><a class="link" href="https://www.youtube.com/shorts/DQ2-fuRQqxM" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: CoralMC Short per il Prison"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="video">
+            <a class="shot" href="https://www.tiktok.com/@giospezia06/video/7658240551220727072" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: Alzarsi dal letto"><img src="img/video/tiktok-bed.webp" alt="La parte più difficile? Alzarsi dal letto" loading="lazy" decoding="async"></a>
+            <span class="kind">Video</span>
+            <h3>Alzarsi dal letto</h3>
+            <p>La parte più difficile della giornata raccontata in uno short.</p>
+            <div class="links"><a class="link" href="https://www.tiktok.com/@giospezia06/video/7658240551220727072" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: Alzarsi dal letto"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="video">
+            <a class="shot" href="https://www.tiktok.com/@giospezia06/video/7648948326599118112" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: Ritorno alla lat machine"><img src="img/video/tiktok-lat-machine.webp" alt="Ritorno alla lat machine dopo un anno e mezzo" loading="lazy" decoding="async" style="object-position:50% 32%"></a>
+            <span class="kind">Video</span>
+            <h3>Ritorno alla lat machine</h3>
+            <p>Il ritorno a un esercizio dopo un anno e mezzo di pausa.</p>
+            <div class="links"><a class="link" href="https://www.tiktok.com/@giospezia06/video/7648948326599118112" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: Ritorno alla lat machine"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="proj" data-cat="video">
+            <a class="shot" href="https://www.tiktok.com/@giospezia06/video/7585234556383415574" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="Apri la scheda: Primo ordine fitness"><img src="img/video/tiktok-fitness-products.webp" alt="Primo ordine di prodotti fitness" loading="lazy" decoding="async" style="object-position:50% 8%"></a>
+            <span class="kind">Video</span>
+            <h3>Primo ordine fitness</h3>
+            <p>Unboxing del primo ordine di prodotti dedicati a calisthenics e fitness.</p>
+            <div class="links"><a class="link" href="https://www.tiktok.com/@giospezia06/video/7585234556383415574" target="_blank" rel="noopener noreferrer" aria-label="Visualizza: Primo ordine fitness"><span>Visualizza</span> <i class="i i-arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="clients" data-rail>
+      <div class="head">
+        <h2>Persone e progetti con cui ho lavorato</h2>
+        <div class="rail-nav"><button class="round" type="button" aria-label="Collaborazioni precedenti"><i class="i i-arrow-left" aria-hidden="true"></i></button><button class="round" type="button" aria-label="Collaborazioni successive"><i class="i i-arrow-right" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="rail" tabindex="0" role="region" aria-label="Collaborazioni">
+        <div class="client"><div class="logo fill"><img src="img/progetti/crearredo.webp" alt="Crearredo s.r.l., consulenze immobiliari" loading="lazy" decoding="async"></div><h3>Crearredo</h3><p>Agenzia Immobiliare</p></div>
+        <div class="client"><div class="logo"><img src="img/community/coralmc.webp" alt="CoralMC" loading="lazy" decoding="async"></div><h3>CoralMC Network</h3><p>+1000 giocatori</p></div>
+        <div class="client"><div class="logo"><img src="img/community/buildprofit.webp" alt="BuildProfit" loading="lazy" decoding="async"></div><h3>BuildProfit</h3><p>+400 utenti</p></div>
+        <div class="client"><div class="logo on-light"><img src="img/community/cosmoverse.webp" alt="CosmoVerse" loading="lazy" decoding="async"></div><h3>CosmoVerse Community</h3><p>+50 utenti</p></div>
+        <div class="client"><div class="logo"><img src="img/community/zshowly.webp" alt="zShowly" loading="lazy" decoding="async"></div><h3>zShowly YouTuber</h3><p>+200 iscritti</p></div>
+        <div class="client"><div class="logo"><img src="img/community/mythicmaster.webp" alt="MythicMaster" loading="lazy" decoding="async"></div><h3>MythicMaster</h3><p>GDR Community</p></div>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="partner">
+      <div class="head">
+        <h2>Codici da usare</h2>
+        <p>Se ti sono utili, qui trovi i codici da copiare prima del checkout.</p>
+      </div>
+      <div class="tickets">
+        <article class="ticket">
+          <h3>Instant Gaming <i class="i i-gamepad" aria-hidden="true"></i></h3>
+          <p>Videogiochi, DLC e gift card scontati. Usa il mio codice al checkout:</p>
+          <div class="code"><strong>Spicy</strong><button class="btn" type="button" data-copy="Spicy" aria-label="Copia il codice Spicy"><i class="i i-copy" aria-hidden="true"></i><span>Copia</span></button></div>
+          <a class="link" href="https://www.instant-gaming.com/?igr=giospicy" target="_blank" rel="noopener">Vai su Instant Gaming <i class="i i-arrow-up-right" aria-hidden="true"></i></a>
+          <small>*Codice soggetto a disponibilità/promozioni del sito.</small>
+        </article>
+        <article class="ticket">
+          <h3>PushMore <i class="i i-dumbbell" aria-hidden="true"></i></h3>
+          <p>Integratori e equipment sportivi. Usa il mio codice al checkout:</p>
+          <div class="code"><strong>Spicy<small>-27%</small></strong><button class="btn" type="button" data-copy="Spicy" aria-label="Copia il codice Spicy"><i class="i i-copy" aria-hidden="true"></i><span>Copia</span></button></div>
+          <a class="link" href="https://www.pushmore.it/" target="_blank" rel="noopener">Vai su PushMore <i class="i i-arrow-up-right" aria-hidden="true"></i></a>
+          <small>*Codice soggetto a disponibilità/promozioni del sito.</small>
+        </article>
+        <article class="ticket">
+          <h3>VitaStrong <i class="i i-heart-pulse" aria-hidden="true"></i></h3>
+          <p>Integratori e nutrizione sportiva. Usa il mio codice al checkout:</p>
+          <div class="code"><strong>Spicy<small>-20%</small></strong><button class="btn" type="button" data-copy="Spicy" aria-label="Copia il codice Spicy"><i class="i i-copy" aria-hidden="true"></i><span>Copia</span></button></div>
+          <a class="link" href="https://www.vitastrong.it/" target="_blank" rel="noopener">Vai su VitaStrong <i class="i i-arrow-up-right" aria-hidden="true"></i></a>
+          <small>*Codice soggetto a disponibilità/promozioni del sito.</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta sec" id="contact">
+      <div class="wrap">
+        <h2>Hai qualcosa in mente?</h2>
+        <div>
+          <p>Parliamo del tuo progetto, di una collaborazione o semplicemente di un’idea da esplorare.</p>
+          <div class="btns"><a class="btn" href="contact/">Inizia una conversazione <i class="i i-arrow-right" aria-hidden="true"></i></a><button class="btn ghost" type="button" data-copy="gio@giospezia.it">gio@giospezia.it <i class="i i-copy" aria-hidden="true"></i></button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <div class="foot-top">
+      <p class="say">Progetti, persone e idee in movimento.</p>
+      <nav aria-label="Esplora il sito">
+        <h2>Esplora</h2>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="social/">Social</a></li>
+          <li><a href="staffexp/">Staff Experience</a></li>
+          <li><a href="eventi/">Eventi</a></li>
+          <li><a href="contact/">Contatti</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Seguimi</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-end">
+      <small>© <span data-year>2026</span> <span>Giovanni Spezia. Tutti i diritti riservati.</span></small>
+      <a href="mailto:gio@giospezia.it">gio@giospezia.it</a>
+      <a href="privacy/">Informativa sulla privacy</a>
+      <button type="button" data-cookies>Cookie</button>
+    </div>
+    <div class="wordmark" aria-hidden="true"><div class="react"><span>GioSpezia</span></div></div>
+  </footer>
+
+  <script src="js/i18n.js?v=7"></script>
+  <script src="js/site.js?v=7"></script>
 </body>
 </html>

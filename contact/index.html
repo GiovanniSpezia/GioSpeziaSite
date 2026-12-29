@@ -1,288 +1,157 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-root="../">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>document.documentElement.classList.add('js-loading'); setTimeout(() => document.documentElement.classList.remove('js-loading'), 3500);</script>
-    <title>Contatti | GioSpezia</title>
-    <link rel="stylesheet" href="../css/style.css?v=brand-icon-fix-2">
-    <link rel="stylesheet" href="../css/street.css?v=brand-icon-fix-2">
-    <link rel="stylesheet" href="../css/polish.css?v=navbar-glass-2">
-    <link rel="stylesheet" href="../css/utility-polish.css?v=utility-5">
-    <link rel="stylesheet" href="../css/yellow-glow.css?v=loader-2">
-    <link rel="stylesheet" href="../css/glass-restyle.css?v=5">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Montserrat:wght@600&family=Roboto:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="../img/optimized/street-icon.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      // Segnala al CSS che è in corso il passaggio da una pagina all'altra.
+      const page = document.documentElement.classList;
+      addEventListener('pageswap', (e) => { if (e.viewTransition) page.add('leaving'); });
+      addEventListener('pagereveal', (e) => {
+        page.toggle('leaving', Boolean(e.viewTransition));
+        e.viewTransition?.finished.finally(() => page.remove('leaving'));
+      });
+      // Schermata di caricamento: solo entrando nel sito o ricaricando, mai tra una pagina e l'altra.
+      try {
+        const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        if ((reload || !sessionStorage.getItem('intro')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('loading');
+          setTimeout(() => document.documentElement.classList.remove('loading'), 7000);
+        }
+        sessionStorage.setItem('intro', '1');
+      } catch {}
+    })();
+  </script>
+  <title>Contatti | GioSpezia</title>
+  <meta name="description" content="Scrivi a Giovanni Spezia per un progetto, una collaborazione o una proposta.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://giospezia.it/contact/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GioSpezia">
+  <meta property="og:title" content="Contatti | GioSpezia">
+  <meta property="og:description" content="Scrivi a Giovanni Spezia per un progetto, una collaborazione o una proposta.">
+  <meta property="og:url" content="https://giospezia.it/contact/">
+  <meta property="og:image" content="https://giospezia.it/img/logo/anteprima.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/logo/gs-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="../img/logo/gs.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/logo/gs-180.png">
+  <link rel="preload" href="../fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <link rel="stylesheet" href="../css/site.css?v=7">
 </head>
-<body class="dark">
-    <script>try { if (localStorage.getItem('theme') === 'light') document.body.classList.remove('dark'); } catch (_) {}</script>
-    <canvas id="fireworksCanvas"></canvas>
-    
-    <!-- Loader -->
-    <div id="loader-wrapper" class="loader-screen" role="status" aria-live="polite" aria-label="Caricamento del sito">
-        <div class="loader-grid" aria-hidden="true"></div>
-        <div class="loader-content">
-            <div class="loader-eyebrow"><i class="loader-status-dot" aria-hidden="true"></i> GIOSPEZIA · PERSONAL PORTFOLIO</div>
-            <h1 id="loader-text">GIOSPEZIA</h1>
-            <p id="loader-subtitle">Uno spazio per idee, progetti e movimento.</p>
-            <div class="loader-progress" role="progressbar" aria-label="Caricamento del sito" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loader-progress-fill"></span></div>
-            <div class="loader-statusline"><span id="loader-task">CARICAMENTO</span><span id="loader-percent">00%</span></div>
+<body>
+  <div class="load" aria-hidden="true"><div class="load-bg"><span>Progetti, video e movimento.</span><b>0</b></div><svg class="mark" viewBox="3 4 52 32" aria-hidden="true"><path pathLength="1" d="M25 7H14A8 8 0 0 0 6 15V25A8 8 0 0 0 14 33H45.500A6.500 6.500 0 0 0 45.500 20H40.500A6.500 6.500 0 0 1 40.500 7H52"/><path pathLength="1" d="M17 20H26V33"/></svg></div>
+  <a class="skip" href="#main">Vai al contenuto</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><svg class="mark" viewBox="3 4 52 32" aria-hidden="true"><path pathLength="1" d="M25 7H14A8 8 0 0 0 6 15V25A8 8 0 0 0 14 33H45.500A6.500 6.500 0 0 0 45.500 20H40.500A6.500 6.500 0 0 1 40.500 7H52"/><path pathLength="1" d="M17 20H26V33"/></svg><span>GioSpezia</span></a>
+      <nav class="nav" id="menu" aria-label="Menu principale">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../social/">Social</a></li>
+          <li><a href="../staffexp/">Staff Experience</a></li>
+          <li><a href="../eventi/">Eventi</a></li>
+          <li><a href="../contact/" aria-current="page">Contatti</a></li>
+        </ul>
+        <div class="nav-end">
+          <a class="btn" href="mailto:gio@giospezia.it"><i class="i i-envelope" aria-hidden="true"></i> gio@giospezia.it</a>
+          <div class="btns"><a class="round" href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="i i-instagram" aria-hidden="true"></i></a><a class="round" href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="i i-youtube" aria-hidden="true"></i></a><a class="round" href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="i i-linkedin-in" aria-hidden="true"></i></a><a class="round" href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="i i-github" aria-hidden="true"></i></a><div class="lang" role="group" aria-label="Lingua"><button type="button" data-lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" aria-label="English">EN</button></div></div>
         </div>
-        <div class="loader-footnote" aria-hidden="true"><span>GIOSPEZIA.IT</span><span>CREATE · MOVE · REPEAT</span></div>
+      </nav>
+      <div class="tools">
+        <button class="search" type="button" data-palette aria-label="Cerca nel sito"><i class="i i-magnifying-glass" aria-hidden="true"></i><span>Cerca</span><kbd>Ctrl K</kbd></button>
+        <div class="lang" role="group" aria-label="Lingua"><button type="button" data-lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" aria-label="English">EN</button></div>
+        <button class="round" type="button" data-theme-toggle aria-label="Cambia tema"><i class="i i-sun" aria-hidden="true"></i><i class="i i-moon" aria-hidden="true"></i></button>
+        <button class="round burger" type="button" aria-label="Apri il menu" aria-controls="menu" aria-expanded="false"></button>
+      </div>
     </div>
+  </header>
 
-    <!-- Cookie Banner -->
-    <div id="cookieBox" class="cookie-banner" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" hidden>
-        <button id="closeBanner" class="cookie-close" type="button" aria-label="Chiudi il pannello cookie, potrai riaprirlo più tardi">
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-        <div class="cookie-content">
-            <div class="cookie-kicker"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PRIVACY / PREFERENZE</div>
-            <h3 id="cookieTitle">La tua privacy, sotto il tuo controllo.</h3>
-            <p id="cookieDescription">Scegli quali categorie facoltative autorizzare. Puoi aggiornare la scelta in qualsiasi momento dal pulsante Cookie.</p>
-            <div class="cookie-note">
-                <span><i class="fa-solid fa-lock" aria-hidden="true"></i> Preferenze salvate su questo dispositivo</span>
-                <a href="../privacy/#privacy-cookie">Informativa</a>
-            </div>
-            <div id="cookieChoices" class="cookie-buttons">
-                <button id="rejectCookies" class="cookie-button-secondary" type="button">Solo necessari</button>
-                <button id="customizeCookies" class="cookie-button-tertiary" type="button" aria-expanded="false" aria-controls="cookieManage">Personalizza</button>
-                <button id="acceptCookies" class="cookie-button-primary" type="button">Accetta tutti</button>
-            </div>
-            <div id="cookieManage" class="cookie-manage" hidden>
-                <h4>Gestisci le categorie</h4>
-                <div class="cookie-preference cookie-preference-required">
-                    <span><strong>Cookie necessari</strong><small>Servono al funzionamento delle preferenze.</small></span>
-                    <span class="cookie-always-on">Sempre attivi</span>
-                </div>
-                <label class="cookie-preference" for="marketing">
-                    <span><strong>Contenuti di terze parti</strong><small>Caricano i video YouTube incorporati nel sito.</small></span>
-                    <input type="checkbox" id="marketing">
-                </label>
-                <div class="cookie-manage-actions">
-                    <button id="backCookieChoices" class="cookie-button-secondary" type="button">Indietro</button>
-                    <button id="savePreferences" class="cookie-button-primary" type="button">Salva preferenze</button>
-                </div>
-            </div>
-        </div>
+  <main id="main">
+<section class="page wrap split hello">
+      <div>
+        <h1>Facciamo spazio alla tua idea.</h1>
+        <p class="lead">Se hai un progetto, una collaborazione o una proposta, scrivimi: rispondo il prima possibile con una soluzione concreta.</p>
+        <div class="btns"><a class="btn" href="#scrivi">Scrivimi ora <i class="i i-arrow-down" aria-hidden="true"></i></a><a class="btn ghost" href="mailto:gio@giospezia.it?subject=Richiesta%20di%20contatto"><i class="i i-envelope" aria-hidden="true"></i> Invia email diretta</a></div>
+      </div>
+      <figure class="photo tall-photo"><img src="../img/foto/specchio.webp" alt="Giovanni allo specchio con una felpa marrone" width="1163" height="1280" fetchpriority="high"></figure>
+    </section>
+
+    <section class="sec wrap" id="scrivi">
+      <div class="head"><h2>Completa la lettera.</h2><p>Riempi gli spazi: l’email si scrive da sola, pronta da inviare.</p></div>
+      <div class="letter">
+        <form id="contactForm" novalidate>
+          <div class="line"><label for="nome">Ciao Giovanni, sono</label><input type="text" id="nome" name="nome" placeholder="Il tuo nome" autocomplete="name" aria-describedby="nome-error" required><small class="err" id="nome-error" hidden></small></div>
+          <fieldset class="line"><legend>e vorrei parlarti di</legend>
+            <div class="pills"><label class="pill"><input type="radio" name="tipoRichiesta" value="Web Development" id="tipo-0"><span>Web Development</span></label><label class="pill"><input type="radio" name="tipoRichiesta" value="Social Media" id="tipo-1"><span>Social Media</span></label><label class="pill"><input type="radio" name="tipoRichiesta" value="Eventi / Community" id="tipo-2"><span>Eventi / Community</span></label><label class="pill"><input type="radio" name="tipoRichiesta" value="Collaborazione" id="tipo-3"><span>Collaborazione</span></label><label class="pill"><input type="radio" name="tipoRichiesta" value="Altro" id="tipo-4"><span>Altro</span></label></div></fieldset>
+          <div class="line"><label for="oggetto">In poche parole:</label><input type="text" id="oggetto" name="oggetto" placeholder="Oggetto del messaggio" aria-describedby="oggetto-error" required><small class="err" id="oggetto-error" hidden></small></div>
+          <div class="line"><label for="messaggio">Ti racconto meglio:</label><textarea id="messaggio" name="messaggio" rows="2" placeholder="Scrivi qui il tuo messaggio..." aria-describedby="messaggio-error messaggio-aiuto" required></textarea><small class="err" id="messaggio-error" hidden></small>
+            <div class="hint"><span id="messaggio-aiuto">Più dettagli inserisci, più precisa sarà la risposta.</span><span id="message-count">0 caratteri</span></div></div>
+          <div class="line"><label for="email">Puoi rispondermi a</label><input type="email" id="email" name="email" placeholder="La tua email" autocomplete="email" aria-describedby="email-error" required><small class="err" id="email-error" hidden></small></div>
+        </form>
+        <aside class="mail" id="email-preview" aria-label="Anteprima del messaggio">
+          <div class="mail-top"><strong>Nuovo messaggio</strong><span id="form-progress" aria-live="polite">0 di 4 campi essenziali</span></div>
+          <div class="meter" aria-hidden="true"><span></span></div>
+          <dl><dt>A</dt><dd>gio@giospezia.it</dd><dt>Da</dt><dd data-from>…</dd><dt>Oggetto</dt><dd data-subject>…</dd></dl>
+          <pre></pre>
+          <div class="mail-end"><button class="btn" type="submit" form="contactForm">Apri il programma email <i class="i i-arrow-right" aria-hidden="true"></i></button><button class="btn ghost" type="button" data-copy-mail>Copia il messaggio <i class="i i-copy" aria-hidden="true"></i></button>
+          <small>Si aprirà il tuo programma email con i dati già compilati; dovrai solo inviare il messaggio.</small></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cta sec direct">
+      <div class="wrap">
+        <p>Preferisci fare da te? Clicca per copiare l’indirizzo.</p>
+        <button class="mail-big" type="button" data-copy="gio@giospezia.it" aria-label="Copia indirizzo email"><span class="react" aria-hidden="true"><span>gio@giospezia.it</span></span></button>
+        <dl>
+          <div><dt>Tempo di risposta</dt><dd>Generalmente entro 24/48 ore</dd></div>
+          <div><dt>Ambiti</dt><dd>Web, Social, Eventi, Community</dd></div>
+          <div><dt>Oppure trovami qui</dt><dd class="btns"><a class="round" href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="i i-instagram" aria-hidden="true"></i></a><a class="round" href="https://t.me/GiovaSpezia" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="i i-telegram" aria-hidden="true"></i></a><a class="round" href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="i i-linkedin-in" aria-hidden="true"></i></a><a class="round" href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="i i-github" aria-hidden="true"></i></a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <div class="foot-top">
+      <p class="say">Progetti, persone e idee in movimento.</p>
+      <nav aria-label="Esplora il sito">
+        <h2>Esplora</h2>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../social/">Social</a></li>
+          <li><a href="../staffexp/">Staff Experience</a></li>
+          <li><a href="../eventi/">Eventi</a></li>
+          <li><a href="../contact/">Contatti</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Seguimi</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
     </div>
-    <button id="reopenButton" class="cookie-reopen" type="button" aria-label="Apri le preferenze cookie" hidden>
-        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Cookie</span>
-    </button>  
-
-    <!-- Contenuto principale -->
-    <div id="content">
-        <header class="navbar">
-            <div class="container">
-                <div class="logo">
-                    <a href="../"><img class="brand-icon" src="../img/optimized/icon.png" alt="" width="48" height="48" decoding="async">GioSpezia</a>
-                </div>
-                <nav>
-                    <ul class="nav-links" id="primary-navigation">
-                        <li><a href="../" class="nav-link">Home</a></li>
-                        <li><a href="../social/" class="nav-link">Social</a></li>
-                        <li><a href="../staffexp/" class="nav-link">Staff Experience</a></li>
-                        <li><a href="../eventi/" class="nav-link">Eventi</a></li>
-                        <li><a href="../contact/" class="nav-link active">Contatti</a></li>
-                        <!-- Nuovo elemento per il toggle tema solo su mobile -->
-                        <li class="mobile-theme-toggle">
-                            <button class="theme-toggle" aria-label="Cambia tema" aria-pressed="false">
-                                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="5"/>
-                                    <line x1="12" y1="1" x2="12" y2="3"/>
-                                    <line x1="12" y1="21" x2="12" y2="23"/>
-                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                                    <line x1="1" y1="12" x2="3" y2="12"/>
-                                    <line x1="21" y1="12" x2="23" y2="12"/>
-                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                                </svg>
-                                <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                                </svg>
-                            </button>
-                        </li>
-                    </ul>
-                </nav>
-                <button class="hamburger" type="button" aria-label="Apri il menu" aria-controls="primary-navigation" aria-expanded="false">
-                    <span></span><span></span><span></span>
-                </button>
-                <!-- Theme Toggle Button per desktop -->
-                <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema" aria-pressed="false">
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"/>
-                        <line x1="12" y1="1" x2="12" y2="3"/>
-                        <line x1="12" y1="21" x2="12" y2="23"/>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                        <line x1="1" y1="12" x2="3" y2="12"/>
-                        <line x1="21" y1="12" x2="23" y2="12"/>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                    </svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                </button>
-            </div>
-        </header>
-    
-        <main id="contact" class="contact-section">
-            <div class="container">
-                <div class="contact-page-head">
-                    <span class="utility-eyebrow">05 / CONTATTI</span>
-                    <span>Progetti <i aria-hidden="true"></i> Collaborazioni <i aria-hidden="true"></i> Idee</span>
-                </div>
-                <div class="contact-page-shell">
-                    <div class="contact-intro-panel">
-                        <div class="contact-portrait">
-                            <img src="../img/optimized/avatar.webp" alt="Giovanni Spezia" width="919" height="1225" loading="eager">
-                            <div class="contact-portrait-caption" aria-hidden="true"><span>GIOSPEZIA</span><span>LET'S CONNECT ↗</span></div>
-                        </div>
-                        <div class="contact-badge">
-                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-                            <span>Parliamo del tuo progetto</span>
-                        </div>
-                        <h1>Facciamo spazio<br><em>alla tua idea.</em></h1>
-                        <p>Se hai un progetto, una collaborazione o una proposta, scrivimi: rispondo il prima possibile con una soluzione concreta.</p>
-
-                        <div class="contact-highlight-list" aria-label="Dettagli contatto">
-                            <div class="contact-highlight-card">
-                                <i class="fa-solid fa-envelope"></i>
-                                <div>
-                                    <strong>Email diretta</strong>
-                                    <span>gio@giospezia.it</span>
-                                </div>
-                            </div>
-                            <div class="contact-highlight-card">
-                                <i class="fa-solid fa-clock"></i>
-                                <div>
-                                    <strong>Tempo di risposta</strong>
-                                    <span>Generalmente entro 24/48 ore</span>
-                                </div>
-                            </div>
-                            <div class="contact-highlight-card">
-                                <i class="fa-solid fa-briefcase"></i>
-                                <div>
-                                    <strong>Ambiti</strong>
-                                    <span>Web, Social, Eventi, Community</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-direct-actions">
-                            <a href="mailto:gio@giospezia.it?subject=Richiesta%20di%20contatto" class="contact-btn">Invia email diretta <span aria-hidden="true">↗</span></a>
-                            <button class="contact-copy-email" type="button" aria-label="Copia indirizzo email" data-email="gio@giospezia.it"><i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copia indirizzo</span></button>
-                        </div>
-                        <p class="contact-copy-feedback" role="status" aria-live="polite"></p>
-                    </div>
-
-                    <form id="contactForm" class="contact-form" novalidate>
-                    <div class="form-step-tag"><span aria-hidden="true">01</span> Scrivimi due righe</div>
-                    <div class="form-header">
-                        <h3>Invia la tua richiesta</h3>
-                        <p>Compila il modulo e apri l’email già pronta da inviare. Risponderò appena possibile.</p>
-                    </div>
-
-                    <div class="form-progress" aria-label="Avanzamento del modulo">
-                        <div class="form-progress-label"><span>La tua richiesta</span><span id="form-progress-text">0 di 4 campi essenziali</span></div>
-                        <div class="form-progress-track" role="progressbar" aria-label="Campi essenziali compilati" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="form-progress-fill"></span></div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group form-group-half">
-                            <label for="nome">Nome *</label>
-                            <input type="text" id="nome" name="nome" placeholder="Il tuo nome" autocomplete="name" required>
-                        </div>
-                        <div class="form-group form-group-half">
-                            <label for="email">Email *</label>
-                            <input type="email" id="email" name="email" placeholder="la tua email" autocomplete="email" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="tipoRichiesta">Tipologia richiesta</label>
-                        <select id="tipoRichiesta" name="tipoRichiesta">
-                            <option value="">Seleziona una categoria</option>
-                            <option value="Web Development">Web Development</option>
-                            <option value="Social Media">Social Media</option>
-                            <option value="Eventi / Community">Eventi / Community</option>
-                            <option value="Collaborazione">Collaborazione</option>
-                            <option value="Altro">Altro</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="oggetto">Oggetto *</label>
-                        <input type="text" id="oggetto" name="oggetto" placeholder="Oggetto del messaggio" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="messaggio">Messaggio *</label>
-                        <textarea id="messaggio" name="messaggio" rows="6" placeholder="Scrivi qui il tuo messaggio..." required></textarea>
-                        <div class="message-meta"><small class="form-help">Più dettagli inserisci, più precisa sarà la risposta.</small><small id="message-count">0 caratteri</small></div>
-                    </div>
-
-                    <div class="contact-form-actions">
-                        <button type="submit" class="btn submit-btn">Apri il programma email <span aria-hidden="true">↗</span></button>
-                        <button type="button" class="email-preview-toggle" aria-expanded="false" aria-controls="email-preview">Anteprima email <span aria-hidden="true">＋</span></button>
-                    </div>
-                    <div id="email-preview" class="email-preview" role="region" aria-labelledby="email-preview-title" hidden>
-                        <div class="email-preview-header"><span id="email-preview-title">Anteprima del messaggio</span><span aria-hidden="true">✉</span></div>
-                        <div class="email-preview-meta"><div><small id="email-preview-to-label">A</small><strong>gio@giospezia.it</strong></div><div><small id="email-preview-subject-label">Oggetto</small><strong id="email-preview-subject">—</strong></div></div>
-                        <pre id="email-preview-body"></pre>
-                    </div>
-                    <p class="form-footnote">* Campi obbligatori · Si aprirà il tuo programma email con i dati già compilati; dovrai solo inviare il messaggio.</p>
-                    </form>
-                </div>
-            </div>
-        </main>
-        
-    
-        <!-- Footer -->
-        <footer class="footer site-footer">
-            <div class="footer-shell">
-                <div class="footer-top">
-                    <div class="footer-identity">
-                        <a class="footer-brand" href="../">Gio<span>Spezia.</span></a>
-                        <p class="footer-statement">Progetti, persone e idee in movimento.</p>
-                    </div>
-                    <nav class="footer-col" aria-label="Esplora il sito">
-                        <span class="footer-col-label">ESPLORA</span>
-                        <a href="../">Home</a>
-                        <a href="../social/">Social</a>
-                        <a href="../staffexp/">Staff Experience</a>
-                        <a href="../eventi/">Eventi</a>
-                        <a href="../contact/">Contatti</a>
-                    </nav>
-                    <div class="footer-col">
-                        <span class="footer-col-label">SEGUIMI</span>
-                        <a href="https://www.instagram.com/giospezia06/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-                        <a href="https://www.youtube.com/@GioSpezia" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-                        <a href="https://www.linkedin.com/in/giovanni-spezia-71577124b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                        <a href="https://github.com/giovannispezia" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    </div>
-                </div>
-                <div class="footer-bottom">
-                    <small>© <span data-site-year>2026</span> Giovanni Spezia. Tutti i diritti riservati.</small>
-                    <a href="mailto:gio@giospezia.it">gio@giospezia.it</a>
-                    <a href="../privacy/">Informativa sulla privacy</a>
-                </div>
-            </div>
-        </footer>
+    <div class="foot-end">
+      <small>© <span data-year>2026</span> <span>Giovanni Spezia. Tutti i diritti riservati.</span></small>
+      <a href="mailto:gio@giospezia.it">gio@giospezia.it</a>
+      <a href="../privacy/">Informativa sulla privacy</a>
+      <button type="button" data-cookies>Cookie</button>
     </div>
+    <div class="wordmark" aria-hidden="true"><div class="react"><span>GioSpezia</span></div></div>
+  </footer>
 
-    <!-- Back to Top Button -->
-    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
-
-    <!-- JavaScript -->
-    <script src="../js/language.js?v=cinema-2"></script>
-    <script src="../js/script.js?v=glass-interaction-2"></script>
-    <script src="../js/utility-polish.js?v=utility-3"></script>
+  <script src="../js/i18n.js?v=7"></script>
+  <script src="../js/site.js?v=7"></script>
 </body>
 </html>

@@ -1529,7 +1529,7 @@ button {
   display: flex;
   flex-direction: column;
   height: max-content;
-  animation: lane 46s linear infinite;
+  animation: lane 72s linear infinite;
 }
 .lane + .lane {
   animation-direction: reverse;
@@ -1769,6 +1769,28 @@ button {
   font-size: 1.4rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+/* sezione video senza video */
+.no-videos {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  min-height: 320px;
+  padding: 40px 24px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r);
+  text-align: center;
+}
+.no-videos > .i {
+  font-size: 2.4rem;
+  color: var(--muted);
+}
+.no-videos strong {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
   line-height: 1.2;
 }
 /* un video grande, gli altri in scaletta */
@@ -4076,7 +4098,7 @@ body:has(.cookie:not([hidden])) .up {
     flex-direction: row;
     width: max-content;
     animation-name: lane-x;
-    animation-duration: 38s;
+    animation-duration: 30s;
   }
   @keyframes lane-x {
     to {

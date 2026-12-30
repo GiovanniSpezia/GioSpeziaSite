@@ -114,6 +114,26 @@
     if (mouse.matches && !e.target.closest?.('input,textarea')) e.preventDefault();
   });
 
+  /* ---------- Immagini non copiabili ----------
+     Niente menu (tasto destro o pressione lunga), trascinamento e copia insieme al testo.
+     Vale anche per le foto aggiunte dopo. Il resto sta nel CSS, alla regola img. */
+  const reserved = () => say(t('Le immagini di questo sito sono riservate.'));
+  addEventListener('contextmenu', (e) => {
+    // Cerca anche sotto il puntatore: alcune foto hanno scritte o pulsanti sopra.
+    if (!e.target.matches?.('img') && !document.elementsFromPoint(e.clientX, e.clientY).some((n) => n.matches('img'))) return;
+    e.preventDefault();
+    reserved();
+  }, true);
+  addEventListener('dragstart', (e) => {
+    if (e.target.matches?.('img') || e.target.querySelector?.('img')) e.preventDefault();
+  }, true);
+  addEventListener('copy', (e) => {
+    const picked = getSelection();
+    if (e.target.closest?.('input,textarea') || !picked.rangeCount || !picked.getRangeAt(0).cloneContents().querySelector('img')) return;
+    e.preventDefault();
+    e.clipboardData.setData('text/plain', picked.toString());
+  }, true);
+
   /* ---------- Un'immagine che si trasforma nella sua finestra, e ritorno ---------- */
   const onScreen = (n) => { const r = n?.getBoundingClientRect(); return r && r.width && r.bottom > 0 && r.top < innerHeight; };
   const morph = (before, change, after) => {

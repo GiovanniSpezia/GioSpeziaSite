@@ -437,6 +437,7 @@
     "Pagine disponibili": "Available pages",
     "Copiato!": "Copied!",
     "Copia non disponibile.": "Copy unavailable.",
+    "Le immagini di questo sito sono riservate.": "Images on this site are reserved.",
     "Il codice di questa pagina è riservato.": "The code of this page is private.",
     "Attiva tema chiaro": "Switch to light mode",
     "Attiva tema scuro": "Switch to dark mode",

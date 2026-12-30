@@ -79,6 +79,14 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* su iPhone la pressione lunga non propone di salvare la foto */
+img,
+:is(a, button):has(img) {
+  -webkit-touch-callout: none;
 }
 h1,
 h2,

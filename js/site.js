@@ -223,7 +223,7 @@
     const drop = el('div', { className: 'drop' });
     $('.wrap', top).append(drop);
     const previews = [
-      ['img/foto/ritratto.webp', [['Il mio stack', './#competenze'], ['Il mio percorso', './#percorso'], ['Progetti e contenuti', './#projects'], ['Codici da usare', './#partner']]],
+      ['img/foto/ritratto.webp', [['Creator', './#contenuti'], ['Atleta', './#atleta'], ['Il mio percorso', './#percorso'], ['Progetti', './#projects']]],
       ['img/foto/front-lever.webp', [['Canali', 'social/#canali'], ['Diario', 'social/#diario'], ['Video', 'social/#video']]],
       ['img/community/coralmc.webp', [['Esperienze e ruoli', 'staffexp/#esperienze'], ['CoralMC', 'staffexp/#coralmc'], ['MagicPvP', 'staffexp/#magicpvp'], ['BuildProfit', 'staffexp/#buildprofit']], 'logo-pic'],
       ['img/eventi/milan-games-week.webp', [['Milan Games Week', 'eventi/#event-gw'], ['Open-Lobby CoralMC', 'eventi/#event-coral']]],
@@ -399,7 +399,7 @@
       e.target.classList.add('in');
       seen.unobserve(e.target);
     }), { rootMargin: '9999px 0px -6% 0px' });
-    $$('.head,.about>*,.stack>*,.path-side,.steps>li,.serv details,.founder-img,.founder-txt,.ticket,.proj,.client,.staff,.frame,.vid,.box,.chans,.work>*,.cta .wrap>*').forEach((n) => {
+    $$('.head,.about>*,.stack>*,.path-side,.steps>li,.serv details,.founder-img,.founder-txt,.ticket,.proj,.client,.staff,.frame,.clip,.vid,.box,.chans,.work>*,.cta .wrap>*').forEach((n) => {
       if (n.getBoundingClientRect().top < innerHeight) return;
       n.style.setProperty('--d', `${([...n.parentElement.children].indexOf(n) % 3) * 0.07}s`);
       n.classList.add('rv');
@@ -456,7 +456,7 @@
     const cursor = el('div', { className: 'cursor' }, el('span'));
     cursor.ariaHidden = 'true';
     document.body.append(cursor);
-    const labels = [['.proj .shot', 'Apri'], ['.vid .shot', 'Guarda'], ['.frame', 'Apri'], ['.founder-img', 'Visita']];
+    const labels = [['.proj .shot', 'Apri'], ['.vid .shot', 'Guarda'], ['.clip', 'Guarda'], ['.frame', 'Apri'], ['.founder-img', 'Visita']];
     const words = { Apri: () => t('Apri'), Guarda: () => t('Guarda'), Visita: () => t('Visita') };
     document.addEventListener('pointermove', (e) => {
       const hit = labels.find(([s]) => e.target.closest?.(s));
@@ -881,8 +881,9 @@
     ['moon', 'Cambia tema', 'Azione', () => setTheme()],
     ['globe', 'Italiano / English', 'Azione', () => window.siteSetLanguage(window.siteLanguage() === 'en' ? 'it' : 'en')],
     ['copy', 'Copia indirizzo email', 'Azione', () => copy('gio@giospezia.it')],
+    ['video', 'Creator', 'Sezione', go('#contenuti')], ['dumbbell', 'Atleta', 'Sezione', go('#atleta')],
     ['code', 'Il mio stack', 'Sezione', go('#competenze')], ['graduation-cap', 'Il mio percorso', 'Sezione', go('#percorso')],
-    ['laptop-code', 'Cosa faccio', 'Sezione', go('#services')], ['cubes', 'Progetti e contenuti', 'Sezione', go('#projects')],
+    ['laptop-code', 'Cosa faccio', 'Sezione', go('#services')], ['cubes', 'Progetti', 'Sezione', go('#projects')],
     ['copy', 'Codici da usare', 'Sezione', go('#partner')],
     ['globe', 'MythicMaster', 'Progetto', out('https://www.mythicmaster.it/')],
     ['cubes', 'SpicyQoL', 'Progetto', out('https://github.com/GiovanniSpezia/SpicyQoL')],

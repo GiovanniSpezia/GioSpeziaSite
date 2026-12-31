@@ -863,6 +863,69 @@ button {
   padding-inline: 14px;
 }
 
+/* atleta: stessa struttura della presentazione, con la foto a destra */
+@media (min-width: 701px) {
+  .about.flip {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  }
+  .flip .photo {
+    order: 1;
+  }
+}
+
+/* creator: un video largo e tre verticali */
+.clips {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.clip {
+  position: relative;
+  display: block;
+  aspect-ratio: 9/16;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+}
+.clip:first-child {
+  aspect-ratio: auto;
+}
+.clip img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.clip:hover img {
+  transform: scale(1.04);
+}
+.clip > span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 80px 18px 18px;
+  background: linear-gradient(transparent, #000d 65%);
+}
+.clip strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.clip small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.clip:first-child strong {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+}
+
 .stack {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -3832,7 +3895,19 @@ body:has(.cookie:not([hidden])) .up {
     font-size: inherit;
   }
 
-  /* codici: si sfogliano di lato */
+  /* codici e video: si sfogliano di lato */
+  .clip,
+  .clip:first-child {
+    flex: none;
+    width: min(62vw, 260px);
+    aspect-ratio: 9/16;
+    scroll-snap-align: start;
+  }
+  .clip:first-child {
+    width: min(84vw, 520px);
+    aspect-ratio: auto;
+  }
+  .clips,
   .tickets {
     display: flex;
     overflow-x: auto;
@@ -3986,7 +4061,7 @@ body:has(.cookie:not([hidden])) .up {
   .moments {
     order: 2;
     position: relative;
-    grid-template-columns: 0.8fr 1.35fr 0.95fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     padding-bottom: 28px;
   }
